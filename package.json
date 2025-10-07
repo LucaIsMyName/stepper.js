@@ -1,7 +1,10 @@
 {
-  "name": "@lucamack/stepper-js",
-  "version": "0.1.0",
+  "name": "@lucaismyname/stepper-js",
+  "version": "0.0.1",
   "description": "A lightweight, TypeScript-first multi-step form library that works with any existing form",
+  "publishConfig": {
+    "access": "public"
+  },
   "main": "./dist/stepper.cjs.js",
   "module": "./dist/stepper.es.js",
   "types": "./dist/index.d.ts",

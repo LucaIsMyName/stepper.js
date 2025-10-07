@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StepperJS - CDN Usage Example</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .stepper-nav { margin-top: 20px; text-align: right; }
+        .stepper-nav button { padding: 10px 20px; margin-left: 10px; border: none; border-radius: 4px; cursor: pointer; }
+        .stepper-prev { background-color: #6c757d; color: white; }
+        .stepper-next, .stepper-submit { background-color: #007bff; color: white; }
+        .form-step { padding: 20px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, select { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .stepper-error-message { color: #dc3545; font-size: 14px; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <h1>StepperJS - CDN Usage for Third-Party Forms</h1>
+    
+    <div id="third-party-container">
+        <p>Waiting for third-party form to load...</p>
+    </div>
+
+    <!-- CDN Script (replace with actual CDN URL when published) -->
+    <script src="../dist/stepper.umd.js"></script>
+    
+    <script>
+        // Global StepperJS is available from CDN
+        const { MultiStepForm, initializeWhenReady } = window.StepperJS;
+        
+        // Simulate third-party form injection (like FundraisingBox)
+        setTimeout(() => {
+            injectThirdPartyForm();
+        }, 1500);
+        
+        function injectThirdPartyForm() {
+            const container = document.getElementById('third-party-container');
+            container.innerHTML = `
+                <form id="dynamic-form">
+                    <div class="form-step" id="step-personal">
+                        <h2>Personal Information</h2>
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-step" id="step-details">
+                        <h2>Additional Details</h2>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="country">Country</label>
+                            <select id="country" name="country" required>
+                                <option value="">Select country</option>
+                                <option value="US">United States</option>
+                                <option value="DE">Germany</option>
+                                <option value="AT">Austria</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-step" id="step-confirmation">
+                        <h2>Confirmation</h2>
+                        <p>Please review your information and submit.</p>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" name="terms" required>
+                                I agree to the terms and conditions *
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            `;
+            
+            // Initialize StepperJS after form is injected
+            initializeStepperForDynamicForm();
+        }
+        
+        async function initializeStepperForDynamicForm() {
+            try {
+                const stepper = await initializeWhenReady({
+                    formSelector: '#dynamic-form',
+                    steps: [
+                        { selector: '#step-personal', validate: true },
+                        { selector: '#step-details', validate: true },
+                        { selector: '#step-confirmation', validate: true }
+                    ],
+                    buttonLabels: {
+                        next: 'Continue',
+                        prev: 'Back',
+                        submit: 'Submit Form'
+                    },
+                    onStepChange: (current, previous) => {
+                        console.log(`Step: ${previous} → ${current}`);
+                    }
+                }, {
+                    timeout: 5000,
+                    onInitialized: (stepperInstance) => {
+                        console.log('✅ StepperJS initialized for dynamic form!');
+                        showMessage('Multi-step form ready!', 'success');
+                    },
+                    onTimeout: () => {
+                        console.error('❌ Timeout initializing stepper');
+                        showMessage('Failed to initialize form', 'error');
+                    }
+                });
+                
+                // Make available globally for debugging
+                window.stepper = stepper;
+                
+                // Handle form submission
+                document.getElementById('dynamic-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const data = stepper.getFormDataObject();
+                    console.log('Form data:', data);
+                    showMessage('Form submitted successfully!', 'success');
+                });
+                
+            } catch (error) {
+                console.error('Failed to initialize stepper:', error);
+                showMessage('Initialization failed: ' + error.message, 'error');
+            }
+        }
+        
+        function showMessage(message, type) {
+            const div = document.createElement('div');
+            div.style.cssText = `
+                position: fixed; top: 20px; right: 20px; padding: 12px 20px;
+                border-radius: 4px; color: white; font-weight: bold; z-index: 1000;
+                ${type === 'error' ? 'background: #dc3545;' : 'background: #28a745;'}
+            `;
+            div.textContent = message;
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), 3000);
+        }
+    </script>
+</body>
+</html>

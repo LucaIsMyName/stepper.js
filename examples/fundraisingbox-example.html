@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StepperJS - FundraisingBox Integration</title>
+    <style>
+        /* Basic styling for the stepper */
+        .stepper-nav {
+            margin-top: 20px;
+            padding: 20px 0;
+            border-top: 1px solid #ddd;
+            text-align: right;
+        }
+        
+        .stepper-nav button {
+            padding: 12px 24px;
+            margin-left: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .stepper-prev {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .stepper-prev:hover {
+            background-color: #5a6268;
+        }
+        
+        .stepper-next, .stepper-submit {
+            background-color: #007bff;
+            color: white;
+        }
+        
+        .stepper-next:hover, .stepper-submit:hover {
+            background-color: #0056b3;
+        }
+        
+        .stepper-error-message {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 5px;
+            display: block;
+        }
+        
+        .stepper-step-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            border: 1px solid #f5c6cb;
+        }
+        
+        /* Progress indicator */
+        .stepper-progress {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stepper-progress-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .stepper-progress-step {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .stepper-progress-step.active {
+            background-color: #007bff;
+            color: white;
+        }
+        
+        .stepper-progress-step.completed {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .stepper-progress-step.inactive {
+            background-color: #e9ecef;
+            color: #6c757d;
+        }
+        
+        /* Hide steps initially */
+        .stepper-hidden {
+            display: none !important;
+        }
+        
+        /* Loading state */
+        .stepper-loading {
+            text-align: center;
+            padding: 40px;
+            color: #6c757d;
+        }
+        
+        .stepper-loading::after {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #007bff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div id="stepper-container">
+        <div class="stepper-loading">
+            Waiting for donation form to load...
+        </div>
+    </div>
+
+    <!-- This is where the FundraisingBox form would be injected -->
+    <div id="fundraisingbox-container">
+        <!-- Form will be loaded here by third-party script -->
+    </div>
+
+    <!-- CDN Version (for production use) -->
+    <script src="https://unpkg.com/@lucamack/stepper-js@latest/dist/stepper.umd.js"></script>
+    
+    <!-- For development, use local build -->
+    <script type="module">
+        // Import from local build for development
+        import { MultiStepForm, initializeWhenReady } from '../dist/stepper.es.js';
+        
+        // Configuration for FundraisingBox form
+        const stepperConfig = {
+            formSelector: '#fbPaymentForm',
+            steps: [
+                { 
+                    selector: '#amountBox', 
+                    validate: true,
+                    nextButton: 'Weiter zu Kontaktdaten'
+                },
+                { 
+                    selector: '#donorData', 
+                    validate: true,
+                    nextButton: 'Weiter zu Zahlungsweise',
+                    prevButton: 'Zurück zu Spendenbetrag'
+                },
+                { 
+                    selector: '#publicData', 
+                    validate: false,
+                    nextButton: 'Weiter zu Zahlungsweise',
+                    prevButton: 'Zurück zu Kontaktdaten'
+                },
+                { 
+                    selector: '#paymentMethodBox', 
+                    validate: true,
+                    nextButton: 'Weiter zu Bestätigung',
+                    prevButton: 'Zurück'
+                },
+                { 
+                    selector: '#additionalSettings', 
+                    validate: true,
+                    prevButton: 'Zurück zu Zahlungsweise'
+                }
+            ],
+            buttonLabels: {
+                submit: 'Jetzt spenden!'
+            },
+            onStepChange: (currentStep, previousStep) => {
+                console.log(`Step changed: ${previousStep} → ${currentStep}`);
+                updateProgressIndicator(currentStep);
+                
+                // Handle special cases for FundraisingBox
+                handleFundraisingBoxStepChange(currentStep);
+            },
+            onValidationError: (errors) => {
+                console.log('Validation errors:', errors);
+                showNotification('Bitte überprüfen Sie Ihre Eingaben', 'error');
+            },
+            beforeStepChange: async (currentStep, nextStep) => {
+                // Custom validation for FundraisingBox specific fields
+                return await validateFundraisingBoxStep(currentStep, nextStep);
+            },
+            // Custom validation for complex FundraisingBox logic
+            validation: (fields) => {
+                return validateFundraisingBoxFields(fields);
+            }
+        };
+
+        // Initialize when form becomes available
+        let stepper;
+        
+        // Simulate third-party form loading (replace with actual FundraisingBox integration)
+        setTimeout(() => {
+            simulateFormLoad();
+        }, 2000);
+
+        function simulateFormLoad() {
+            // In real scenario, this would be loaded by FundraisingBox script
+            fetch('../blueprint/fundraisingboxexample.html')
+                .then(response => response.text())
+                .then(html => {
+                    // Extract just the form content
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(html, 'text/html');
+                    const form = doc.querySelector('#fbPaymentForm');
+                    
+                    if (form) {
+                        document.getElementById('fundraisingbox-container').appendChild(form);
+                        initializeStepper();
+                    }
+                })
+                .catch(error => {
+                    console.error('Failed to load form:', error);
+                    document.querySelector('.stepper-loading').textContent = 'Failed to load donation form';
+                });
+        }
+
+        async function initializeStepper() {
+            try {
+                // Wait for form to be fully ready
+                stepper = await initializeWhenReady(stepperConfig, {
+                    timeout: 5000,
+                    waitForSelectors: ['#payment_amount', '#payment_salutation'], // Wait for key fields
+                    onInitialized: (stepperInstance) => {
+                        console.log('StepperJS initialized successfully!');
+                        document.querySelector('.stepper-loading').style.display = 'none';
+                        createProgressIndicator();
+                        showNotification('Multi-step form ready!', 'success');
+                    },
+                    onTimeout: () => {
+                        console.error('Timeout waiting for form');
+                        showNotification('Form initialization timeout', 'error');
+                    }
+                });
+
+                // Make stepper available globally for debugging
+                window.stepper = stepper;
+
+            } catch (error) {
+                console.error('Failed to initialize stepper:', error);
+                showNotification('Failed to initialize multi-step form', 'error');
+            }
+        }
+
+        function createProgressIndicator() {
+            const container = document.getElementById('stepper-container');
+            container.innerHTML = `
+                <div class="stepper-progress">
+                    <div class="stepper-progress-bar">
+                        <div class="stepper-progress-step active" data-step="0">1. Spendenbetrag</div>
+                        <div class="stepper-progress-step inactive" data-step="1">2. Kontaktdaten</div>
+                        <div class="stepper-progress-step inactive" data-step="2">3. Anmerkung</div>
+                        <div class="stepper-progress-step inactive" data-step="3">4. Zahlungsweise</div>
+                        <div class="stepper-progress-step inactive" data-step="4">5. Bestätigung</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateProgressIndicator(currentStep) {
+            const steps = document.querySelectorAll('.stepper-progress-step');
+            steps.forEach((step, index) => {
+                step.classList.remove('active', 'completed', 'inactive');
+                if (index < currentStep) {
+                    step.classList.add('completed');
+                } else if (index === currentStep) {
+                    step.classList.add('active');
+                } else {
+                    step.classList.add('inactive');
+                }
+            });
+        }
+
+        function handleFundraisingBoxStepChange(currentStep) {
+            // Handle FundraisingBox specific logic
+            switch (currentStep) {
+                case 1: // Donor data step
+                    // Focus on first name field
+                    setTimeout(() => {
+                        const firstNameField = document.getElementById('payment_first_name');
+                        if (firstNameField) firstNameField.focus();
+                    }, 100);
+                    break;
+                    
+                case 3: // Payment method step
+                    // Trigger payment method visibility logic
+                    triggerPaymentMethodUpdate();
+                    break;
+            }
+        }
+
+        async function validateFundraisingBoxStep(currentStep, nextStep) {
+            // Custom validation logic for FundraisingBox
+            switch (currentStep) {
+                case 0: // Amount step
+                    const amount = document.getElementById('payment_amount')?.value;
+                    if (!amount || parseFloat(amount) < 1) {
+                        showNotification('Bitte geben Sie einen gültigen Spendenbetrag ein', 'error');
+                        return false;
+                    }
+                    break;
+                    
+                case 1: // Donor data step
+                    // Check required fields
+                    const requiredFields = ['payment_salutation', 'payment_first_name', 'payment_last_name', 'payment_email'];
+                    for (const fieldId of requiredFields) {
+                        const field = document.getElementById(fieldId);
+                        if (!field?.value?.trim()) {
+                            showNotification('Bitte füllen Sie alle Pflichtfelder aus', 'error');
+                            return false;
+                        }
+                    }
+                    break;
+                    
+                case 3: // Payment method step
+                    const selectedPaymentMethod = document.querySelector('input[name="paymentmethods"]:checked');
+                    if (!selectedPaymentMethod) {
+                        showNotification('Bitte wählen Sie eine Zahlungsweise', 'error');
+                        return false;
+                    }
+                    break;
+            }
+            
+            return true;
+        }
+
+        function validateFundraisingBoxFields(fields) {
+            // Additional custom validation
+            let isValid = true;
+            
+            for (const field of fields) {
+                // Email validation
+                if (field.type === 'email' && field.value) {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(field.value)) {
+                        showFieldError(field, 'Bitte geben Sie eine gültige E-Mail-Adresse ein');
+                        isValid = false;
+                    }
+                }
+                
+                // Amount validation
+                if (field.id === 'payment_amount' && field.value) {
+                    const amount = parseFloat(field.value);
+                    if (isNaN(amount) || amount < 1) {
+                        showFieldError(field, 'Der Spendenbetrag muss mindestens 1€ betragen');
+                        isValid = false;
+                    }
+                }
+            }
+            
+            return isValid;
+        }
+
+        function triggerPaymentMethodUpdate() {
+            // Trigger FundraisingBox payment method visibility logic
+            const countryField = document.getElementById('payment_donation_custom_field_8542');
+            if (countryField) {
+                // Trigger change event to update payment methods
+                countryField.dispatchEvent(new Event('change'));
+            }
+        }
+
+        function showFieldError(field, message) {
+            // Remove existing error
+            const existingError = field.parentNode?.querySelector('.stepper-error-message');
+            if (existingError) {
+                existingError.remove();
+            }
+            
+            // Add new error
+            const errorElement = document.createElement('span');
+            errorElement.className = 'stepper-error-message';
+            errorElement.textContent = message;
+            field.parentNode?.appendChild(errorElement);
+        }
+
+        function showNotification(message, type = 'info') {
+            // Simple notification system
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 12px 20px;
+                border-radius: 4px;
+                color: white;
+                font-weight: 500;
+                z-index: 10000;
+                max-width: 300px;
+                ${type === 'error' ? 'background-color: #dc3545;' : 
+                  type === 'success' ? 'background-color: #28a745;' : 
+                  'background-color: #007bff;'}
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+        }
+
+        // Handle form submission
+        document.addEventListener('submit', (e) => {
+            if (e.target.id === 'fbPaymentForm') {
+                e.preventDefault();
+                
+                const formData = stepper?.getFormDataObject();
+                console.log('Form submitted with data:', formData);
+                
+                showNotification('Spende wird verarbeitet...', 'info');
+                
+                // Here you would normally submit to FundraisingBox
+                // For demo, we'll just show success after delay
+                setTimeout(() => {
+                    showNotification('Vielen Dank für Ihre Spende!', 'success');
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>

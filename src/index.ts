@@ -39,5 +39,17 @@ export {
   getFormDataAsObject
 } from './utils';
 
+// Export dynamic loader utilities
+export {
+  DynamicFormLoader,
+  initializeWhenReady,
+  initializeOnDOMReady,
+  initializeWithObserver
+} from './DynamicLoader';
+
+export type {
+  DynamicLoaderOptions
+} from './DynamicLoader';
+
 // Default export for convenience
 export { MultiStepForm as default } from './MultiStepForm';

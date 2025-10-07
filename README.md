@@ -1,6 +1,6 @@
 # StepperJS 🚀
 
-A lightweight, TypeScript-first multi-step form library that works with any existing form. Zero dependencies, framework-agnostic, and designed to be completely non-intrusive.
+A TypeScript multi-step form library that works with any existing form. Zero dependencies, framework-agnostic, and designed to be completely non-intrusive.
 
 [![npm version](https://badge.fury.io/js/%40lucamack%2Fstepper-js.svg)](https://badge.fury.io/js/%40lucamack%2Fstepper-js)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue.svg)](https://www.typescriptlang.org/)
@@ -23,13 +23,13 @@ A lightweight, TypeScript-first multi-step form library that works with any exis
 ### Installation
 
 ```bash
-npm install @lucamack/stepper-js
+npm install @lucaismyname/stepper-js
 ```
 
 ### Basic Usage
 
 ```typescript
-import { MultiStepForm } from '@lucamack/stepper-js';
+import { MultiStepForm } from '@lucaismyname/stepper-js';
 
 const stepper = new MultiStepForm({
   formSelector: '#my-form',
@@ -68,6 +68,73 @@ const stepper = new MultiStepForm({
   </div>
 </form>
 ```
+
+## ⚙️ **Form Requirements & Compatibility**
+
+### **✅ What Forms Work**
+StepperJS works with **any HTML form** that has:
+- A `<form>` element (can be selected by any CSS selector)
+- Container elements for each step (divs, fieldsets, sections, etc.)
+- Standard form fields (input, select, textarea)
+
+### **🏗️ Required Structure**
+```html
+<form id="any-form">
+  <!-- Step 1: Any container element -->
+  <div class="step-1">
+    <input name="field1" required>
+    <input name="field2">
+  </div>
+  
+  <!-- Step 2: Can be any element type -->
+  <fieldset id="step-2">
+    <select name="field3" required></select>
+    <textarea name="field4"></textarea>
+  </fieldset>
+  
+  <!-- Step 3: Nested elements work too -->
+  <section data-step="final">
+    <div class="form-group">
+      <input type="checkbox" name="terms" required>
+    </div>
+  </section>
+</form>
+```
+
+### **🚫 What Doesn't Work**
+- **No form element**: Must have a `<form>` tag
+- **Invalid selectors**: CSS selectors that don't exist
+- **Empty steps**: Step containers with no form fields
+- **Duplicate selectors**: Multiple elements matching the same selector
+
+### **🛡️ Error Handling**
+The library provides comprehensive error handling:
+
+```javascript
+try {
+  const stepper = new MultiStepForm({
+    formSelector: '#nonexistent-form', // ❌ Will throw error
+    steps: [
+      { selector: '.missing-step' },    // ❌ Will be filtered out
+      { selector: '#valid-step' }       // ✅ Will work
+    ]
+  });
+} catch (error) {
+  console.error('Initialization failed:', error.message);
+  // "Form not found: #nonexistent-form"
+}
+```
+
+**Error Types:**
+- **Form not found**: Invalid `formSelector`
+- **No valid steps**: All step selectors are invalid
+- **Timeout errors**: When using `initializeWhenReady()`
+
+### **📊 Step Limitations**
+- **Minimum steps**: 1 (at least one valid step required)
+- **Maximum steps**: Unlimited! Create as many as needed
+- **Step validation**: Each step is validated independently
+- **Navigation**: Automatically generated for any number of steps
 
 ## 📖 API Reference
 
@@ -195,17 +262,205 @@ const stepper = new MultiStepForm({
 });
 ```
 
+## 🔧 **Troubleshooting**
+
+### **Common Issues & Solutions**
+
+#### **❌ "Form not found" Error**
+```javascript
+// Problem: Invalid form selector
+const stepper = new MultiStepForm({
+  formSelector: '#wrong-id' // Form doesn't exist
+});
+
+// Solution: Check your form selector
+const form = document.querySelector('#your-form-id');
+console.log('Form exists:', !!form);
+```
+
+#### **❌ "No valid steps found" Error**
+```javascript
+// Problem: All step selectors are invalid
+const stepper = new MultiStepForm({
+  formSelector: '#my-form',
+  steps: [
+    { selector: '.nonexistent' },  // Doesn't exist
+    { selector: '#missing' }       // Doesn't exist
+  ]
+});
+
+// Solution: Verify step selectors exist
+const steps = ['.step-1', '.step-2', '.step-3'];
+steps.forEach(selector => {
+  const element = document.querySelector(selector);
+  console.log(`${selector} exists:`, !!element);
+});
+```
+
+#### **❌ Steps Not Hiding/Showing**
+```javascript
+// Problem: CSS conflicts with display property
+.my-step {
+  display: block !important; /* Overrides stepper */
+}
+
+// Solution: Use more specific CSS or avoid !important
+.stepper-hidden {
+  display: none !important;
+}
+```
+
+#### **❌ Third-Party Form Not Loading**
+```javascript
+// Problem: Form loads after timeout
+const stepper = await initializeWhenReady(config, {
+  timeout: 1000 // Too short
+});
+
+// Solution: Increase timeout and add debugging
+const stepper = await initializeWhenReady(config, {
+  timeout: 10000,
+  onTimeout: () => {
+    console.log('Form still not found after 10 seconds');
+    // Check if form exists manually
+    const form = document.querySelector('#fbPaymentForm');
+    console.log('Form exists now:', !!form);
+  }
+});
+```
+
+### **🐛 Debug Mode**
+Enable detailed logging:
+
+```javascript
+const stepper = new MultiStepForm({
+  formSelector: '#my-form',
+  steps: [/* your steps */],
+  onStepChange: (current, previous) => {
+    console.log(`Debug: Step ${previous} → ${current}`);
+  },
+  beforeStepChange: (current, next) => {
+    console.log(`Debug: Validating step ${current} before going to ${next}`);
+    return true;
+  },
+  onValidationError: (errors) => {
+    console.log('Debug: Validation errors:', errors);
+  }
+});
+
+// Check step elements
+stepper.steps?.forEach((step, index) => {
+  console.log(`Step ${index}:`, step.element, 'Validate:', step.validate);
+});
+```
+
+### **✅ Best Practices**
+
+1. **Always check selectors exist** before initializing
+2. **Use specific selectors** to avoid conflicts
+3. **Test with different form structures** 
+4. **Handle errors gracefully** with try/catch
+5. **Use `initializeWhenReady()`** for third-party forms
+6. **Add debug logging** during development
+
 ## 🌟 Examples
 
 Check out the `/examples` directory for complete working examples:
 
 - **Basic Example** - Simple 3-step form with validation
+- **FundraisingBox Example** - Real-world integration with third-party donation forms
+- **CDN Usage** - Using StepperJS via CDN with dynamic forms
 - **Advanced Example** - Custom validation, server errors, progress bar
 - **Framework Examples** - Integration with React, Vue, Angular
 
-## 🤝 Contributing
+## 🔄 Third-Party Form Integration
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+StepperJS is designed to work seamlessly with forms loaded by third-party scripts (like FundraisingBox, Typeform, etc.).
+
+### Dynamic Form Loading
+
+```javascript
+import { initializeWhenReady } from '@lucaismyname/stepper-js';
+
+// Wait for third-party form to load
+const stepper = await initializeWhenReady({
+  formSelector: '#third-party-form',
+  steps: [
+    { selector: '#step-1' },
+    { selector: '#step-2' }
+  ]
+}, {
+  timeout: 10000,
+  waitForSelectors: ['#important-field'], // Wait for specific elements
+  onInitialized: (stepper) => {
+    console.log('Form ready!');
+  }
+});
+```
+
+### CDN Usage (No Build Step)
+
+```html
+<!-- Include via CDN -->
+<script src="https://unpkg.com/@lucaismyname/stepper-js@latest/dist/stepper.umd.js"></script>
+
+<script>
+  const { MultiStepForm, initializeWhenReady } = window.StepperJS;
+  
+  // Use after third-party form loads
+  initializeWhenReady({
+    formSelector: '#dynamic-form',
+    steps: [
+      { selector: '#step-1' },
+      { selector: '#step-2' }
+    ]
+  });
+</script>
+```
+
+### FundraisingBox Integration
+
+Perfect for NGO donation forms:
+
+```javascript
+// Configuration for FundraisingBox forms
+const stepper = await initializeWhenReady({
+  formSelector: '#fbPaymentForm',
+  steps: [
+    { selector: '#amountBox', validate: true },
+    { selector: '#donorData', validate: true },
+    { selector: '#paymentMethodBox', validate: true }
+  ],
+  validation: (fields) => {
+    // Custom validation for donation amounts, email, etc.
+    return validateDonationForm(fields);
+  }
+}, {
+  timeout: 5000,
+  waitForSelectors: ['#payment_amount', '#payment_email']
+});
+```
+
+### Handling Complex Third-Party Logic
+
+```javascript
+const stepper = new MultiStepForm({
+  formSelector: '#complex-form',
+  steps: [/* steps */],
+  beforeStepChange: async (current, next) => {
+    // Handle third-party dependencies
+    if (next === 2) {
+      await loadPaymentMethods();
+      updateFormFields();
+    }
+    return true;
+  },
+  onStepChange: (current, previous) => {
+    // Trigger third-party events
+    triggerThirdPartyValidation(current);
+  }
+});
+```
 
 ## 📄 License
 
@@ -214,5 +469,5 @@ MIT © [Luca Mack](https://github.com/LucaIsMyName)
 ## 🔗 Links
 
 - [GitHub Repository](https://github.com/LucaIsMyName/stepper.js)
-- [NPM Package](https://www.npmjs.com/package/@lucamack/stepper-js)
+- [NPM Package](https://www.npmjs.com/package/@lucaismyname/stepper-js)
 - [Documentation](https://github.com/LucaIsMyName/stepper.js#readme)

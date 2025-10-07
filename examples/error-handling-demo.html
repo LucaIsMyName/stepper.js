@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StepperJS - Error Handling Demo</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .demo-section { margin: 30px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .error { background-color: #f8d7da; color: #721c24; padding: 10px; border-radius: 4px; margin: 10px 0; }
+        .success { background-color: #d4edda; color: #155724; padding: 10px; border-radius: 4px; margin: 10px 0; }
+        .warning { background-color: #fff3cd; color: #856404; padding: 10px; border-radius: 4px; margin: 10px 0; }
+        button { padding: 10px 15px; margin: 5px; cursor: pointer; }
+        .form-step { padding: 15px; border: 1px solid #ccc; margin: 10px 0; }
+        input, select { padding: 5px; margin: 5px 0; display: block; }
+    </style>
+</head>
+<body>
+    <h1>StepperJS - Error Handling & Compatibility Demo</h1>
+    
+    <div class="demo-section">
+        <h2>✅ Valid Form (Works Perfect)</h2>
+        <form id="valid-form">
+            <div class="step-1">
+                <h3>Step 1</h3>
+                <input type="text" name="name" required placeholder="Name">
+                <input type="email" name="email" required placeholder="Email">
+            </div>
+            <div class="step-2">
+                <h3>Step 2</h3>
+                <select name="country" required>
+                    <option value="">Select Country</option>
+                    <option value="US">United States</option>
+                    <option value="DE">Germany</option>
+                </select>
+            </div>
+            <div class="step-3">
+                <h3>Step 3</h3>
+                <input type="checkbox" name="terms" required> I agree to terms
+            </div>
+        </form>
+        <button onclick="testValidForm()">✅ Test Valid Form</button>
+        <div id="valid-result"></div>
+    </div>
+
+    <div class="demo-section">
+        <h2>❌ Invalid Form Selector</h2>
+        <button onclick="testInvalidFormSelector()">❌ Test Invalid Form Selector</button>
+        <div id="invalid-form-result"></div>
+    </div>
+
+    <div class="demo-section">
+        <h2>⚠️ Mixed Valid/Invalid Steps</h2>
+        <form id="mixed-form">
+            <div class="existing-step">
+                <h3>Valid Step</h3>
+                <input type="text" name="field1" required>
+            </div>
+            <!-- Missing: .missing-step -->
+        </form>
+        <button onclick="testMixedSteps()">⚠️ Test Mixed Steps</button>
+        <div id="mixed-result"></div>
+    </div>
+
+    <div class="demo-section">
+        <h2>❌ No Valid Steps</h2>
+        <form id="empty-form">
+            <p>This form has no step containers</p>
+        </form>
+        <button onclick="testNoValidSteps()">❌ Test No Valid Steps</button>
+        <div id="no-steps-result"></div>
+    </div>
+
+    <div class="demo-section">
+        <h2>🔢 Many Steps (Unlimited Test)</h2>
+        <form id="many-steps-form">
+            <div class="step-a"><h3>Step A</h3><input type="text" name="a"></div>
+            <div class="step-b"><h3>Step B</h3><input type="text" name="b"></div>
+            <div class="step-c"><h3>Step C</h3><input type="text" name="c"></div>
+            <div class="step-d"><h3>Step D</h3><input type="text" name="d"></div>
+            <div class="step-e"><h3>Step E</h3><input type="text" name="e"></div>
+            <div class="step-f"><h3>Step F</h3><input type="text" name="f"></div>
+            <div class="step-g"><h3>Step G</h3><input type="text" name="g"></div>
+            <div class="step-h"><h3>Step H</h3><input type="text" name="h"></div>
+        </form>
+        <button onclick="testManySteps()">🔢 Test 8 Steps</button>
+        <div id="many-steps-result"></div>
+    </div>
+
+    <div class="demo-section">
+        <h2>⏱️ Dynamic Form Loading</h2>
+        <div id="dynamic-container">
+            <p>Form will be loaded dynamically...</p>
+        </div>
+        <button onclick="testDynamicLoading()">⏱️ Test Dynamic Loading</button>
+        <button onclick="testDynamicTimeout()">⏱️ Test Timeout</button>
+        <div id="dynamic-result"></div>
+    </div>
+
+    <!-- Include StepperJS -->
+    <script type="module">
+        import { MultiStepForm, initializeWhenReady } from '../dist/stepper.es.js';
+        
+        // Make available globally for demo
+        window.MultiStepForm = MultiStepForm;
+        window.initializeWhenReady = initializeWhenReady;
+        
+        // Test functions
+        window.testValidForm = function() {
+            const result = document.getElementById('valid-result');
+            try {
+                const stepper = new MultiStepForm({
+                    formSelector: '#valid-form',
+                    steps: [
+                        { selector: '.step-1', validate: true },
+                        { selector: '.step-2', validate: true },
+                        { selector: '.step-3', validate: true }
+                    ]
+                });
+                
+                result.innerHTML = `
+                    <div class="success">
+                        ✅ Success! Created stepper with ${stepper.getTotalSteps()} steps.
+                        <br>Current step: ${stepper.getCurrentStep() + 1}
+                        <br>Try navigating: 
+                        <button onclick="window.validStepper.nextStep()">Next</button>
+                        <button onclick="window.validStepper.prevStep()">Prev</button>
+                    </div>
+                `;
+                
+                window.validStepper = stepper;
+                
+            } catch (error) {
+                result.innerHTML = `<div class="error">❌ Error: ${error.message}</div>`;
+            }
+        };
+        
+        window.testInvalidFormSelector = function() {
+            const result = document.getElementById('invalid-form-result');
+            try {
+                const stepper = new MultiStepForm({
+                    formSelector: '#nonexistent-form',
+                    steps: [
+                        { selector: '.step-1' }
+                    ]
+                });
+                result.innerHTML = '<div class="error">❌ This should not happen!</div>';
+            } catch (error) {
+                result.innerHTML = `<div class="error">❌ Expected Error: ${error.message}</div>`;
+            }
+        };
+        
+        window.testMixedSteps = function() {
+            const result = document.getElementById('mixed-result');
+            try {
+                const stepper = new MultiStepForm({
+                    formSelector: '#mixed-form',
+                    steps: [
+                        { selector: '.existing-step' },    // ✅ Exists
+                        { selector: '.missing-step' },     // ❌ Missing
+                        { selector: '.another-missing' }   // ❌ Missing
+                    ]
+                });
+                
+                result.innerHTML = `
+                    <div class="warning">
+                        ⚠️ Partial Success! Created stepper with ${stepper.getTotalSteps()} valid step(s).
+                        <br>Check console for warnings about missing steps.
+                    </div>
+                `;
+                
+            } catch (error) {
+                result.innerHTML = `<div class="error">❌ Error: ${error.message}</div>`;
+            }
+        };
+        
+        window.testNoValidSteps = function() {
+            const result = document.getElementById('no-steps-result');
+            try {
+                const stepper = new MultiStepForm({
+                    formSelector: '#empty-form',
+                    steps: [
+                        { selector: '.nonexistent-1' },
+                        { selector: '.nonexistent-2' },
+                        { selector: '.nonexistent-3' }
+                    ]
+                });
+                result.innerHTML = '<div class="error">❌ This should not happen!</div>';
+            } catch (error) {
+                result.innerHTML = `<div class="error">❌ Expected Error: ${error.message}</div>`;
+            }
+        };
+        
+        window.testManySteps = function() {
+            const result = document.getElementById('many-steps-result');
+            try {
+                const stepper = new MultiStepForm({
+                    formSelector: '#many-steps-form',
+                    steps: [
+                        { selector: '.step-a' },
+                        { selector: '.step-b' },
+                        { selector: '.step-c' },
+                        { selector: '.step-d' },
+                        { selector: '.step-e' },
+                        { selector: '.step-f' },
+                        { selector: '.step-g' },
+                        { selector: '.step-h' }
+                    ]
+                });
+                
+                result.innerHTML = `
+                    <div class="success">
+                        ✅ Success! Created stepper with ${stepper.getTotalSteps()} steps.
+                        <br>Proof that unlimited steps work!
+                        <br>Navigate: 
+                        <button onclick="window.manyStepper.goToStep(0)">Step 1</button>
+                        <button onclick="window.manyStepper.goToStep(3)">Step 4</button>
+                        <button onclick="window.manyStepper.goToStep(7)">Step 8</button>
+                    </div>
+                `;
+                
+                window.manyStepper = stepper;
+                
+            } catch (error) {
+                result.innerHTML = `<div class="error">❌ Error: ${error.message}</div>`;
+            }
+        };
+        
+        window.testDynamicLoading = function() {
+            const result = document.getElementById('dynamic-result');
+            const container = document.getElementById('dynamic-container');
+            
+            result.innerHTML = '<div class="warning">⏱️ Loading form dynamically...</div>';
+            
+            // Simulate dynamic form injection after 2 seconds
+            setTimeout(() => {
+                container.innerHTML = `
+                    <form id="dynamic-form">
+                        <div class="dynamic-step-1">
+                            <h3>Dynamic Step 1</h3>
+                            <input type="text" name="dynamic1" required>
+                        </div>
+                        <div class="dynamic-step-2">
+                            <h3>Dynamic Step 2</h3>
+                            <input type="text" name="dynamic2" required>
+                        </div>
+                    </form>
+                `;
+                
+                // Initialize stepper after form is loaded
+                initializeWhenReady({
+                    formSelector: '#dynamic-form',
+                    steps: [
+                        { selector: '.dynamic-step-1' },
+                        { selector: '.dynamic-step-2' }
+                    ]
+                }, {
+                    timeout: 5000,
+                    onInitialized: (stepper) => {
+                        result.innerHTML = `
+                            <div class="success">
+                                ✅ Dynamic form loaded successfully!
+                                <br>Steps: ${stepper.getTotalSteps()}
+                            </div>
+                        `;
+                    },
+                    onTimeout: () => {
+                        result.innerHTML = '<div class="error">❌ Timeout waiting for form</div>';
+                    }
+                });
+                
+            }, 2000);
+        };
+        
+        window.testDynamicTimeout = function() {
+            const result = document.getElementById('dynamic-result');
+            
+            result.innerHTML = '<div class="warning">⏱️ Testing timeout (form will never load)...</div>';
+            
+            initializeWhenReady({
+                formSelector: '#never-exists',
+                steps: [
+                    { selector: '.never-exists' }
+                ]
+            }, {
+                timeout: 2000,
+                onInitialized: (stepper) => {
+                    result.innerHTML = '<div class="error">❌ This should not happen!</div>';
+                },
+                onTimeout: () => {
+                    result.innerHTML = '<div class="error">❌ Expected Timeout: Form not found within 2 seconds</div>';
+                }
+            }).catch(error => {
+                result.innerHTML = `<div class="error">❌ Expected Error: ${error.message}</div>`;
+            });
+        };
+    </script>
+</body>
+</html>

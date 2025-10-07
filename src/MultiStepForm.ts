@@ -30,7 +30,7 @@ export class MultiStepForm implements MultiStepFormAPI {
     // Find form element
     const formElement = safeQuerySelector<HTMLFormElement>(this.config.formSelector);
     if (!formElement) {
-      throw new Error(`Form not found: ${this.config.formSelector}`);
+      throw new Error(`Form not found: "${this.config.formSelector}". Please check that the form exists in the DOM and the selector is correct.`);
     }
     this.form = formElement;
 
@@ -39,7 +39,8 @@ export class MultiStepForm implements MultiStepFormAPI {
 
     // Validate we have at least one step
     if (this.steps.length === 0) {
-      throw new Error("No valid steps found");
+      const selectors = this.config.steps.map(s => s.selector).join(', ');
+      throw new Error(`No valid steps found. None of these selectors matched any elements: ${selectors}. Please verify that the step containers exist in the DOM.`);
     }
 
     // Set up initial state
