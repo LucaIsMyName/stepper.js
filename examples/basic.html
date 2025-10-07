@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StepperJS - Basic Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .form-step {
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        
+        .stepper-nav {
+            margin-top: 20px;
+            text-align: right;
+        }
+        
+        .stepper-nav button {
+            padding: 10px 20px;
+            margin-left: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .stepper-prev {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .stepper-next, .stepper-submit {
+            background-color: #007bff;
+            color: white;
+        }
+        
+        .stepper-error-message {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        .stepper-step-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h1>StepperJS - Basic Multi-Step Form</h1>
+    
+    <form id="multi-step-form">
+        <!-- Step 1: Personal Information -->
+        <div class="form-step" id="step-1">
+            <h2>Step 1: Personal Information</h2>
+            
+            <div class="form-group">
+                <label for="firstName">First Name *</label>
+                <input type="text" id="firstName" name="firstName" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="lastName">Last Name *</label>
+                <input type="text" id="lastName" name="lastName" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+        </div>
+        
+        <!-- Step 2: Address Information -->
+        <div class="form-step" id="step-2">
+            <h2>Step 2: Address Information</h2>
+            
+            <div class="form-group">
+                <label for="street">Street Address *</label>
+                <input type="text" id="street" name="street" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="city">City *</label>
+                <input type="text" id="city" name="city" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="country">Country *</label>
+                <select id="country" name="country" required>
+                    <option value="">Select a country</option>
+                    <option value="us">United States</option>
+                    <option value="ca">Canada</option>
+                    <option value="uk">United Kingdom</option>
+                    <option value="de">Germany</option>
+                    <option value="fr">France</option>
+                </select>
+            </div>
+        </div>
+        
+        <!-- Step 3: Additional Information -->
+        <div class="form-step" id="step-3">
+            <h2>Step 3: Additional Information</h2>
+            
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone">
+            </div>
+            
+            <div class="form-group">
+                <label for="comments">Comments</label>
+                <textarea id="comments" name="comments" rows="4"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" name="newsletter" value="yes">
+                    Subscribe to newsletter
+                </label>
+            </div>
+        </div>
+    </form>
+    
+    <script type="module">
+        // Import the library (in a real project, you'd import from npm)
+        import { MultiStepForm } from '../dist/stepper.es.js';
+        
+        // Initialize the multi-step form
+        const stepper = new MultiStepForm({
+            formSelector: '#multi-step-form',
+            steps: [
+                { selector: '#step-1', validate: true },
+                { selector: '#step-2', validate: true },
+                { selector: '#step-3', validate: false } // No validation on last step
+            ],
+            buttonLabels: {
+                next: 'Continue',
+                prev: 'Go Back',
+                submit: 'Submit Form'
+            },
+            onStepChange: (currentStep, previousStep) => {
+                console.log(`Moved from step ${previousStep} to step ${currentStep}`);
+            },
+            onValidationError: (errors) => {
+                console.log('Validation errors:', errors);
+            }
+        });
+        
+        // Example of programmatic navigation
+        window.stepper = stepper; // For debugging in console
+        
+        // Handle form submission
+        document.getElementById('multi-step-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const formData = stepper.getFormDataObject();
+            console.log('Form submitted with data:', formData);
+            
+            // Simulate server-side validation error
+            setTimeout(() => {
+                stepper.showServerErrors([
+                    {
+                        step: 0,
+                        field: 'email',
+                        message: 'This email is already registered'
+                    }
+                ]);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

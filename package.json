@@ -1,0 +1,54 @@
+{
+  "name": "@lucamack/stepper-js",
+  "version": "0.1.0",
+  "description": "A lightweight, TypeScript-first multi-step form library that works with any existing form",
+  "main": "./dist/stepper.cjs.js",
+  "module": "./dist/stepper.es.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/stepper.es.js",
+      "require": "./dist/stepper.cjs.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "prepublishOnly": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LucaIsMyName/stepper.js.git"
+  },
+  "keywords": [
+    "multi-step",
+    "form",
+    "stepper",
+    "wizard",
+    "typescript",
+    "vanilla-js",
+    "lightweight",
+    "validation"
+  ],
+  "author": "Luca Mack",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/LucaIsMyName/stepper.js/issues"
+  },
+  "homepage": "https://github.com/LucaIsMyName/stepper.js#readme",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.7.0",
+    "terser": "^5.44.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.9"
+  }
+}

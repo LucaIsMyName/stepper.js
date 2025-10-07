@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <form id="fbPaymentForm" method="post" novalidate="">
+
+
+
+    <p class="sr-only">Pflichtfelder sind mit * gekennzeichnet</p>
+
+    <fieldset id="amountBox">
+
+      <legend>Spende</legend>
+
+
+
+      <div id="amountChoice">
+        <div class="mb-6 form-group input-amount lottie-animation-wrapper ">
+          <label for="payment_amount" class="flex flex-col space-y-1">
+            <span class="label">
+              Betrag *
+            </span>
+            <span class="relative">
+              <input type="text" name="payment[amount]" value="100" class="input !pl-10" autocomplete="off"
+                inputmode="decimal" required="required" id="payment_amount" placeholder="Eigener Betrag"> <span
+                class="absolute left-4 top-1/2 -translate-y-1/2">
+                € </span>
+            </span>
+          </label>
+          <div data-animation-type="flying-hearts" data-animation-trigger-id="payment_amount"
+            data-animation-threshold="50" class="hidden lottie-animation lottie-animation-flying-hearts"
+            aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1000"
+              width="1000" height="1000" preserveAspectRatio="xMidYMid meet"
+              style="width: 100%; height: 100%; transform: translate3d(0px, 0px, 0px); content-visibility: visible;">
+              <defs>
+                <clipPath id="__lottie_element_3">
+                  <rect width="1000" height="1000" x="0" y="0"></rect>
+                </clipPath>
+              </defs>
+              <g clip-path="url(#__lottie_element_3)">
+                <g transform="matrix(1,0,0,1,0,0)" opacity="1" style="display: block;">
+                  <rect width="1000" height="1000" fill="transparent"></rect>
+                </g>
+                <g transform="matrix(0.29737070202827454,-0.16483527421951294,0.16483527421951294,0.29737070202827454,390.9456787109375,779.5791625976562)"
+                  opacity="0.02" style="display: block;">
+                  <g opacity="1" transform="matrix(1,0,0,1,253.86300659179688,205.89599609375)">
+                    <path fill="rgb(232,66,101)" fill-opacity="1"
+                      d=" M200.80299377441406,14.99899959564209 C149.13800048828125,98.15899658203125 0.39100000262260437,205.64599609375 0.39100000262260437,205.64599609375 C0.39100000262260437,205.64599609375 -153.36300659179688,87.06300354003906 -200.80499267578125,10.699000358581543 C-253.61399841308594,-74.31999969482422 -239.11599731445312,-167.06900024414062 -145.41299438476562,-185.10400390625 C-38.696998596191406,-205.64599609375 -5.010000228881836,-91.58300018310547 0.5569999814033508,-69.09600067138672 C6.275000095367432,-90.9729995727539 44.31999969482422,-200.26100158691406 145.41000366210938,-180.80499267578125 C239.10499572753906,-162.77000427246094 253.61300659179688,-70.02100372314453 200.80299377441406,14.99899959564209z">
+                    </path>
+                  </g>
+                </g>
+                <g style="display: none;">
+                  <g>
+                    <path></path>
+                  </g>
+                </g>
+                <g style="display: none;">
+                  <g>
+                    <path></path>
+                  </g>
+                </g>
+                <g style="display: none;">
+                  <g>
+                    <path></path>
+                  </g>
+                </g>
+                <g style="display: none;">
+                  <g>
+                    <path></path>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div><!-- #amountChoice -->
+
+
+      <div id="srAmountMessageBanner" role="region" aria-live="polite" class="sr-only">Information über Spendenbetrag
+      </div>
+
+      <div id="intervalChoice" class="lottie-animation-wrapper">
+
+        <div class="mb-6 form-group input-interval ">
+          <label for="payment_interval" class="flex flex-col space-y-1">
+            <span class="label">Rhythmus</span>
+            <div class="select-wrapper"><select name="payment[interval]" class="input" autocomplete="off"
+                required="required" id="payment_interval">
+                <option value="0" selected="selected">einmalig</option>
+                <option value="1">monatlich</option>
+                <option value="3">vierteljährlich</option>
+                <option value="6">halbjährlich</option>
+                <option value="12">jährlich</option>
+              </select></div>
+          </label>
+        </div>
+
+        <div data-animation-type="confetti" data-animation-trigger-id="payment_interval" data-animation-threshold="1"
+          class="hidden lottie-animation lottie-animation-confetti" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 800"
+            width="800" height="800" preserveAspectRatio="xMidYMid meet"
+            style="width: 100%; height: 100%; transform: translate3d(0px, 0px, 0px); content-visibility: visible;">
+            <defs>
+              <clipPath id="__lottie_element_22">
+                <rect width="800" height="800" x="0" y="0"></rect>
+              </clipPath>
+            </defs>
+            <g clip-path="url(#__lottie_element_22)">
+              <g style="display: none;">
+                <rect width="800" height="800" fill=""></rect>
+              </g>
+              <g transform="matrix(1,0,0,1,182.1529998779297,220.44802856445312)" opacity="1" style="display: block;">
+                <g opacity="1"
+                  transform="matrix(0.8480480909347534,-0.5299192667007446,0.5299192667007446,0.8480480909347534,219.08099365234375,240.18600463867188)">
+                  <path fill="rgb(102,102,102)" fill-opacity="1"
+                    d=" M11.888999938964844,12.65999984741211 C11.888999938964844,12.65999984741211 -8.562000274658203,10.515999794006348 -8.562000274658203,10.515999794006348 C-8.562000274658203,10.515999794006348 -11.888999938964844,-12.65999984741211 -11.888999938964844,-12.65999984741211 C-11.888999938964844,-12.65999984741211 8.562000274658203,-10.515000343322754 8.562000274658203,-10.515000343322754 C8.562000274658203,-10.515000343322754 11.888999938964844,12.65999984741211 11.888999938964844,12.65999984741211z">
+                  </path>
+                </g>
+                <g opacity="1"
+                  transform="matrix(0.45399048924446106,0.8910065293312073,-0.8910065293312073,0.45399048924446106,219.2760009765625,237.66799926757812)">
+                  <path fill="rgb(102,102,102)" fill-opacity="1"
+                    d=" M11.888999938964844,12.659000396728516 C11.888999938964844,12.659000396728516 -8.562999725341797,10.515000343322754 -8.562999725341797,10.515000343322754 C-8.562999725341797,10.515000343322754 -11.888999938964844,-12.659000396728516 -11.888999938964844,-12.659000396728516 C-11.888999938964844,-12.659000396728516 8.562000274658203,-10.515999794006348 8.562000274658203,-10.515999794006348 C8.562000274658203,-10.515999794006348 11.888999938964844,12.659000396728516 11.888999938964844,12.659000396728516z">
+                  </path>
+                </g>
+                <g opacity="1"
+                  transform="matrix(-0.9975640773773193,-0.06975647062063217,0.06975647062063217,-0.9975640773773193,216.86199951171875,239.00399780273438)">
+                  <path fill="rgb(102,102,102)" fill-opacity="1"
+                    d=" M7.210000038146973,-15.798999786376953 C7.210000038146973,-15.798999786376953 12.97599983215332,3.937999963760376 12.97599983215332,3.937999963760376 C12.97599983215332,3.937999963760376 -7.209000110626221,15.798999786376953 -7.209000110626221,15.798999786376953 C-7.209000110626221,15.798999786376953 -12.97599983215332,-3.937999963760376 -12.97599983215332,-3.937999963760376 C-12.97599983215332,-3.937999963760376 7.210000038146973,-15.798999786376953 7.210000038146973,-15.798999786376953z">
+                  </path>
+                </g>
+                <g opacity="1"
+                  transform="matrix(0.9961947202682495,0.08715574443340302,-0.08715574443340302,0.9961947202682495,220.33700561523438,243.0959930419922)">
+                  <path fill="rgb(102,102,102)" fill-opacity="1"
+                    d=" M16.461999893188477,-5.5289998054504395 C16.461999893188477,-5.5289998054504395 5.98799991607666,12.166000366210938 5.98799991607666,12.166000366210938 C5.98799991607666,12.166000366210938 -16.461999893188477,5.5289998054504395 -16.461999893188477,5.5289998054504395 C-16.461999893188477,5.5289998054504395 -5.989999771118164,-12.166000366210938 -5.989999771118164,-12.166000366210938 C-5.989999771118164,-12.166000366210938 16.461999893188477,-5.5289998054504395 16.461999893188477,-5.5289998054504395z">
+                  </path>
+                </g>
+                <g opacity="1"
+                  transform="matrix(-0.017452405765652657,0.9998477101325989,-0.9998477101325989,-0.017452405765652657,216.8070068359375,247.35899353027344)">
+                  <path fill="rgb(255,166,58)" fill-opacity="1"
+                    d=" M12.71399974822998,-4.269999980926514 C12.71399974822998,-4.269999980926514 4.625,9.395999908447266 4.625,9.395999908447266 C4.625,9.395999908447266 -12.71399974822998,4.269999980926514 -12.71399974822998,4.269999980926514 C-12.71399974822998,4.269999980926514 -4.625,-9.395999908447266 -4.625,-9.395999908447266 C-4.625,-9.395999908447266 12.71399974822998,-4.269999980926514 12.71399974822998,-4.269999980926514z">
+                  </path>
+                </g>
+                <g opacity="1"
+                  transform="matrix(0.32556816935539246,0.9455185532569885,-0.9455185532569885,0.32556816935539246,216.97799682617188,239.57400512695312)">
+                  <path fill="rgb(62,128,255)" fill-opacity="1"
+                    d=" M5.635000228881836,-8.958000183105469 C5.635000228881836,-8.958000183105469 7.51800012588501,3.430000066757202 7.51800012588501,3.430000066757202 C7.51800012588501,3.430000066757202 -5.635000228881836,8.958000183105469 -5.635000228881836,8.958000183105469 C-5.635000228881836,8.958000183105469 -7.51800012588501,-3.430999994277954 -7.51800012588501,-3.430999994277954 C-7.51800012588501,-3.430999994277954 5.635000228881836,-8.958000183105469 5.635000228881836,-8.958000183105469z">
+                  </path>
+                </g>
+                <g opacity="1"
+                  transform="matrix(-0.9612616896629333,0.27563735842704773,-0.27563735842704773,-0.9612616896629333,220.8520050048828,243.39300537109375)">
+                  <path fill="rgb(255,51,153)" fill-opacity="1"
+                    d=" M10.031999588012695,-3.36899995803833 C10.031999588012695,-3.36899995803833 3.6489999294281006,7.414000034332275 3.6489999294281006,7.414000034332275 C3.6489999294281006,7.414000034332275 -10.031999588012695,3.369999885559082 -10.031999588012695,3.369999885559082 C-10.031999588012695,3.369999885559082 -3.6500000953674316,-7.414000034332275 -3.6500000953674316,-7.414000034332275 C-3.6500000953674316,-7.414000034332275 10.031999588012695,-3.36899995803833 10.031999588012695,-3.36899995803833z">
+                  </path>
+                </g>
+                <g opacity="1"
+                  transform="matrix(0.9993908405303955,-0.03489949554204941,0.03489949554204941,0.9993908405303955,216.41900634765625,243.70700073242188)">
+                  <path fill="rgb(255,51,153)" fill-opacity="1"
+                    d=" M5.439000129699707,-9.079000473022461 C5.439000129699707,-9.079000473022461 7.591000080108643,3.2660000324249268 7.591000080108643,3.2660000324249268 C7.591000080108643,3.2660000324249268 -5.438000202178955,9.079000473022461 -5.438000202178955,9.079000473022461 C-5.438000202178955,9.079000473022461 -7.591000080108643,-3.265000104904175 -7.591000080108643,-3.265000104904175 C-7.591000080108643,-3.265000104904175 5.439000129699707,-9.079000473022461 5.439000129699707,-9.079000473022461z">
+                  </path>
+                </g>
+                <g opacity="1"
+                  transform="matrix(-0.32556816935539246,0.9455185532569885,-0.9455185532569885,-0.32556816935539246,217.822998046875,241.68699645996094)">
+                  <path fill="rgb(255,166,58)" fill-opacity="1"
+                    d=" M10.031999588012695,-3.36899995803833 C10.031999588012695,-3.36899995803833 3.6500000953674316,7.414000034332275 3.6500000953674316,7.414000034332275 C3.6500000953674316,7.414000034332275 -10.031999588012695,3.369999885559082 -10.031999588012695,3.369999885559082 C-10.031999588012695,3.369999885559082 -3.6500000953674316,-7.414000034332275 -3.6500000953674316,-7.414000034332275 C-3.6500000953674316,-7.414000034332275 10.031999588012695,-3.36899995803833 10.031999588012695,-3.36899995803833z">
+                  </path>
+                </g>
+                <g opacity="1"
+                  transform="matrix(-0.9612616896629333,0.27563735842704773,-0.27563735842704773,-0.9612616896629333,218.9510040283203,244.77499389648438)">
+                  <path fill="rgb(62,128,255)" fill-opacity="1"
+                    d=" M1.090999960899353,10.526000022888184 C1.090999960899353,10.526000022888184 -8.034000396728516,1.937999963760376 -8.034000396728516,1.937999963760376 C-8.034000396728516,1.937999963760376 -1.090999960899353,-10.526000022888184 -1.090999960899353,-10.526000022888184 C-1.090999960899353,-10.526000022888184 8.034000396728516,-1.937999963760376 8.034000396728516,-1.937999963760376 C8.034000396728516,-1.937999963760376 1.090999960899353,10.526000022888184 1.090999960899353,10.526000022888184z">
+                  </path>
+                </g>
+              </g>
+              <g transform="matrix(1,0,0,1,46.5,158.60400390625)" opacity="1" style="display: block;">
+                <g opacity="1" transform="matrix(1,0,0,1,312.0780029296875,177.18499755859375)">
+                  <path stroke-linecap="butt" stroke-linejoin="miter" fill-opacity="0" stroke-miterlimit="10"
+                    stroke="rgb(255,166,58)" stroke-opacity="1" stroke-width="4.829" d="M0 0"></path>
+                </g>
+              </g>
+              <g style="display: none;">
+                <g>
+                  <path stroke-linecap="butt" stroke-linejoin="miter" fill-opacity="0" stroke-miterlimit="10"></path>
+                </g>
+              </g>
+              <g style="display: none;">
+                <g>
+                  <path stroke-linecap="butt" stroke-linejoin="miter" fill-opacity="0" stroke-miterlimit="10"></path>
+                </g>
+              </g>
+              <g style="display: none;">
+                <g>
+                  <path stroke-linecap="butt" stroke-linejoin="miter" fill-opacity="0" stroke-miterlimit="10"></path>
+                </g>
+              </g>
+              <g style="display: none;">
+                <g>
+                  <path stroke-linecap="butt" stroke-linejoin="miter" fill-opacity="0" stroke-miterlimit="10"></path>
+                </g>
+              </g>
+              <g style="display: none;">
+                <g>
+                  <path stroke-linecap="butt" stroke-linejoin="miter" fill-opacity="0" stroke-miterlimit="10"></path>
+                </g>
+              </g>
+              <g style="display: none;">
+                <g>
+                  <path stroke-linecap="butt" stroke-linejoin="miter" fill-opacity="0" stroke-miterlimit="10"></path>
+                </g>
+              </g>
+              <g style="display: none;">
+                <g>
+                  <path stroke-linecap="butt" stroke-linejoin="miter" fill-opacity="0" stroke-miterlimit="10"></path>
+                </g>
+              </g>
+              <g style="display: none;">
+                <g>
+                  <path></path>
+                </g>
+                <g>
+                  <path></path>
+                </g>
+                <g>
+                  <path stroke-linecap="round" stroke-linejoin="miter" fill-opacity="0" stroke-miterlimit="10"></path>
+                </g>
+                <g>
+                  <path stroke-linecap="round" stroke-linejoin="miter" fill-opacity="0" stroke-miterlimit="10"></path>
+                  <path></path>
+                </g>
+                <g>
+                  <path></path>
+                </g>
+                <g>
+                  <path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0"></path>
+                </g>
+              </g>
+              <g style="display: none;">
+                <g>
+                  <path></path>
+                </g>
+                <g>
+                  <path></path>
+                </g>
+                <g>
+                  <path stroke-linecap="round" stroke-linejoin="miter" fill-opacity="0" stroke-miterlimit="10"></path>
+                </g>
+                <g>
+                  <path stroke-linecap="round" stroke-linejoin="miter" fill-opacity="0" stroke-miterlimit="10"></path>
+                  <path></path>
+                </g>
+                <g>
+                  <path></path>
+                </g>
+                <g>
+                  <path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0"></path>
+                </g>
+              </g>
+              <g style="display: none;">
+                <g>
+                  <path></path>
+                </g>
+                <g>
+                  <path></path>
+                </g>
+                <g>
+                  <path stroke-linecap="round" stroke-linejoin="miter" fill-opacity="0" stroke-miterlimit="10"></path>
+                </g>
+                <g>
+                  <path stroke-linecap="round" stroke-linejoin="miter" fill-opacity="0" stroke-miterlimit="10"></path>
+                  <path></path>
+                </g>
+                <g>
+                  <path></path>
+                </g>
+                <g>
+                  <path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0"></path>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+
+      <div id="projectChoice">
+
+        <div class="mb-6 form-group input-project ">
+          <label for="payment_project" class="flex flex-col space-y-1">
+            <span class="label">Projekt</span>
+            <div class="select-wrapper"><select name="payment[project]" class="input" autocomplete="off"
+                required="required" id="payment_project">
+                <option value="45819" selected="selected">Hoffnungsträger:in werden: Wo es am dringendsten gebraucht
+                  wird</option>
+                <option value="45820">Hilfe für Flüchtlinge</option>
+                <option value="45821">Hilfe für Kinder und Jugendliche</option>
+                <option value="45822">Katastrophenhilfe: rasch helfen</option>
+                <option value="45823">Menschen in Not</option>
+                <option value="45861">Aussortier-Challenge #AusAltMachFreu</option>
+                <option value="46223">Flüchtlings-Nothilfe</option>
+                <option value="47235">Chancenhaus</option>
+                <option value="48685">Gegen die Hungersnot</option>
+                <option value="48922">Katastrophenhilfe</option>
+                <option value="48923">Katastrophenhilfe</option>
+                <option value="56208">Hochwasserhilfe</option>
+                <option value="60540">Erdbeben-Nothilfe Afghanistan</option>
+                <option value="60541">Nahost-Konflikt</option>
+                <option value="62051">Giving Tuesday</option>
+                <option value="63631">Hochwasser Europa</option>
+                <option value="72158">Libanon</option>
+                <option value="72235">Myanmar</option>
+                <option value="82344">Erdbebenhilfe</option>
+                <option value="87283">KH neue Katastrophe</option>
+              </select></div>
+          </label>
+        </div>
+
+      </div><!-- #projectChoice -->
+
+
+    </fieldset><!-- #amountBox -->
+
+
+
+    <fieldset id="donorData">
+      <legend>Meine Kontaktdaten</legend>
+
+      <div>
+        <div id="donorSalutation" class="form-row grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+          <div class="mb-6 form-group input-salutation ">
+            <label for="payment_salutation" class="flex flex-col space-y-1">
+              <span class="label">Anrede&nbsp;*</span>
+              <div class="select-wrapper"><select name="payment[salutation]" class="input"
+                  autocomplete="honorific-prefix" required="required" id="payment_salutation">
+                  <option value="" selected="selected">Bitte wählen</option>
+                  <option value="Mr.">Herr</option>
+                  <option value="Mrs.">Frau</option>
+                  <option value="diverse">Divers</option>
+                </select></div>
+            </label>
+          </div>
+
+
+          <div class="mb-6 form-group input-title ">
+            <label for="payment_title" class="flex flex-col space-y-1">
+              <span class="label">Titel</span>
+              <input maxlength="50" autocomplete="off" type="text" name="payment[title]" class="input"
+                id="payment_title"> </label>
+          </div>
+
+        </div><!-- #donorSalutation -->
+
+        <div id="donorFirstLastName" class="form-row grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+          <div class="mb-6 form-group input-first_name ">
+            <label for="payment_first_name" class="flex flex-col space-y-1">
+              <span class="label">Vorname&nbsp;*</span>
+              <input maxlength="100" type="text" name="payment[first_name]" class="input" autocomplete="given-name"
+                required="required" id="payment_first_name"> </label>
+          </div>
+
+
+          <div class="mb-6 form-group input-last_name ">
+            <label for="payment_last_name" class="flex flex-col space-y-1">
+              <span class="label">Nachname&nbsp;*</span>
+              <input maxlength="100" type="text" name="payment[last_name]" class="input" autocomplete="family-name"
+                required="required" id="payment_last_name"> </label>
+          </div>
+
+        </div><!-- #donorFirstLastName -->
+
+        <label for="payment_company_is_donor" class="toggle" id="toggleCompanyName">
+          <input type="checkbox" name="payment[company_is_donor]" class="sr-only" id="payment_company_is_donor"> <span
+            class="toggle-ui"></span>
+          <span class="ml-3 label">
+            Als Unternehmen spenden </span>
+        </label>
+        <div id="companyNameRow" aria-labelledby="toggleCompanyName" style="display: none;">
+
+          <div class="mb-6 form-group input-company_name ">
+            <label for="payment_company_name" class="flex flex-col space-y-1">
+              <span class="label">Name des Unternehmens&nbsp;*</span>
+              <input maxlength="1000" type="text" name="payment[company_name]" class="input" autocomplete="organization"
+                id="payment_company_name"> </label>
+          </div>
+
+        </div>
+
+
+        <div class="mb-6 form-group input-email ">
+          <label for="payment_email" class="flex flex-col space-y-1">
+            <span class="label">E-Mail-Adresse&nbsp;*</span>
+            <input maxlength="100" type="text" name="payment[email]" class="input" autocomplete="email"
+              placeholder="email@beispiel.de" required="required" inputmode="email" id="payment_email"> </label>
+        </div>
+
+
+
+
+        <div class="mb-6 form-group input-birthday date ">
+          <label for="payment_birthday" class="flex flex-col space-y-1">
+            <span class="label">Geburtstag</span>
+            <span class="flex flex-col sm:flex-row hide-text-nodes">
+              <input type="text" name="payment[birthday]" value="" autocomplete="off" inputmode="numeric"
+                data-mask="date" data-placeholder-day="T" data-placeholder-month="M" data-placeholder-year="J"
+                data-description-day="Tag (zweistellig)" data-description-month="Monat (zweistellig)"
+                data-description-year="Jahr (vierstellig)" data-date-format="dd.MM.yyyy"
+                data-invalid-message="Bitte in folgendem Format angeben:" class="input" data-min="1900-01-01"
+                data-max="2025-10-07" id="payment_birthday" placeholder="TT.MM.JJJJ"
+                title="Tag (zweistellig), Monat (zweistellig), Jahr (vierstellig)"> </span>
+          </label>
+        </div>
+
+
+
+
+
+
+      </div>
+      <div class="mb-6 form-group input-donation_custom_field_8542 ">
+        <label for="payment_donation_custom_field_8542" class="flex flex-col space-y-1">
+          <span class="label">Wohnhaft in&nbsp;*</span>
+          <div class="select-wrapper"><select data-hide-mobile="0" name="payment[donation_custom_field_8542]"
+              class="input" required="required" id="payment_donation_custom_field_8542">
+              <option value="" selected="selected"></option>
+              <option value="AF">Afghanistan</option>
+              <option value="EG">Ägypten</option>
+              <option value="AX">Alandinseln</option>
+              <option value="AL">Albanien</option>
+              <option value="DZ">Algerien</option>
+              <option value="VI">Amerikanische Jungferninseln</option>
+              <option value="UM">Amerikanisch-Ozeanien</option>
+              <option value="AS">Amerikanisch-Samoa</option>
+              <option value="AD">Andorra</option>
+              <option value="AO">Angola</option>
+              <option value="AI">Anguilla</option>
+              <option value="AQ">Antarktis</option>
+              <option value="AG">Antigua und Barbuda</option>
+              <option value="GQ">Äquatorialguinea</option>
+              <option value="AR">Argentinien</option>
+              <option value="AM">Armenien</option>
+              <option value="AW">Aruba</option>
+              <option value="AZ">Aserbaidschan</option>
+              <option value="ET">Äthiopien</option>
+              <option value="QO">Äußeres Ozeanien</option>
+              <option value="AU">Australien</option>
+              <option value="BS">Bahamas</option>
+              <option value="BH">Bahrain</option>
+              <option value="BD">Bangladesch</option>
+              <option value="BB">Barbados</option>
+              <option value="BY">Belarus</option>
+              <option value="BE">Belgien</option>
+              <option value="BZ">Belize</option>
+              <option value="BJ">Benin</option>
+              <option value="BM">Bermuda</option>
+              <option value="BT">Bhutan</option>
+              <option value="BO">Bolivien</option>
+              <option value="BA">Bosnien und Herzegowina</option>
+              <option value="BW">Botsuana</option>
+              <option value="BV">Bouvetinsel</option>
+              <option value="BR">Brasilien</option>
+              <option value="VG">Britische Jungferninseln</option>
+              <option value="IO">Britisches Territorium im Indischen Ozean</option>
+              <option value="BN">Brunei Darussalam</option>
+              <option value="BG">Bulgarien</option>
+              <option value="BF">Burkina Faso</option>
+              <option value="BI">Burundi</option>
+              <option value="CL">Chile</option>
+              <option value="CN">China</option>
+              <option value="CK">Cookinseln</option>
+              <option value="CR">Costa Rica</option>
+              <option value="CI">Côte d’Ivoire</option>
+              <option value="DK">Dänemark</option>
+              <option value="CD">Demokratische Republik Kongo</option>
+              <option value="KP">Demokratische Volksrepublik Korea</option>
+              <option value="DE">Deutschland</option>
+              <option value="DM">Dominica</option>
+              <option value="DO">Dominikanische Republik</option>
+              <option value="DJ">Dschibuti</option>
+              <option value="EC">Ecuador</option>
+              <option value="SV">El Salvador</option>
+              <option value="ER">Eritrea</option>
+              <option value="EE">Estland</option>
+              <option value="FK">Falklandinseln</option>
+              <option value="FO">Färöer</option>
+              <option value="FJ">Fidschi</option>
+              <option value="FI">Finnland</option>
+              <option value="FR">Frankreich</option>
+              <option value="TF">Französische Süd- und Antarktisgebiete</option>
+              <option value="GF">Französisch-Guayana</option>
+              <option value="PF">Französisch-Polynesien</option>
+              <option value="GA">Gabun</option>
+              <option value="GM">Gambia</option>
+              <option value="GE">Georgien</option>
+              <option value="GH">Ghana</option>
+              <option value="GI">Gibraltar</option>
+              <option value="GD">Grenada</option>
+              <option value="GR">Griechenland</option>
+              <option value="GL">Grönland</option>
+              <option value="GP">Guadeloupe</option>
+              <option value="GU">Guam</option>
+              <option value="GT">Guatemala</option>
+              <option value="GG">Guernsey</option>
+              <option value="GN">Guinea</option>
+              <option value="GW">Guinea-Bissau</option>
+              <option value="GY">Guyana</option>
+              <option value="HT">Haiti</option>
+              <option value="HM">Heard- und McDonald-Inseln</option>
+              <option value="HN">Honduras</option>
+              <option value="IN">Indien</option>
+              <option value="ID">Indonesien</option>
+              <option value="IQ">Irak</option>
+              <option value="IR">Iran</option>
+              <option value="IE">Irland</option>
+              <option value="IS">Island</option>
+              <option value="IM">Isle of Man</option>
+              <option value="IL">Israel</option>
+              <option value="IT">Italien</option>
+              <option value="JM">Jamaika</option>
+              <option value="JP">Japan</option>
+              <option value="YE">Jemen</option>
+              <option value="JE">Jersey</option>
+              <option value="JO">Jordanien</option>
+              <option value="KY">Kaimaninseln</option>
+              <option value="KH">Kambodscha</option>
+              <option value="CM">Kamerun</option>
+              <option value="CA">Kanada</option>
+              <option value="CV">Kap Verde</option>
+              <option value="KZ">Kasachstan</option>
+              <option value="QA">Katar</option>
+              <option value="KE">Kenia</option>
+              <option value="KG">Kirgisistan</option>
+              <option value="KI">Kiribati</option>
+              <option value="CC">Kokosinseln</option>
+              <option value="CO">Kolumbien</option>
+              <option value="KM">Komoren</option>
+              <option value="CG">Kongo</option>
+              <option value="HR">Kroatien</option>
+              <option value="CU">Kuba</option>
+              <option value="KW">Kuwait</option>
+              <option value="LA">Laos</option>
+              <option value="LS">Lesotho</option>
+              <option value="LV">Lettland</option>
+              <option value="LB">Libanon</option>
+              <option value="LR">Liberia</option>
+              <option value="LY">Libyen</option>
+              <option value="LI">Liechtenstein</option>
+              <option value="LT">Litauen</option>
+              <option value="LU">Luxemburg</option>
+              <option value="MG">Madagaskar</option>
+              <option value="MW">Malawi</option>
+              <option value="MY">Malaysia</option>
+              <option value="MV">Malediven</option>
+              <option value="ML">Mali</option>
+              <option value="MT">Malta</option>
+              <option value="MA">Marokko</option>
+              <option value="MH">Marshallinseln</option>
+              <option value="MQ">Martinique</option>
+              <option value="MR">Mauretanien</option>
+              <option value="MU">Mauritius</option>
+              <option value="YT">Mayotte</option>
+              <option value="MK">Mazedonien</option>
+              <option value="MX">Mexiko</option>
+              <option value="FM">Mikronesien</option>
+              <option value="MC">Monaco</option>
+              <option value="MN">Mongolei</option>
+              <option value="ME">Montenegro</option>
+              <option value="MS">Montserrat</option>
+              <option value="MZ">Mosambik</option>
+              <option value="MM">Myanmar</option>
+              <option value="NA">Namibia</option>
+              <option value="NR">Nauru</option>
+              <option value="NP">Nepal</option>
+              <option value="NC">Neukaledonien</option>
+              <option value="NZ">Neuseeland</option>
+              <option value="NI">Nicaragua</option>
+              <option value="NL">Niederlande</option>
+              <option value="AN">Niederländische Antillen</option>
+              <option value="NE">Niger</option>
+              <option value="NG">Nigeria</option>
+              <option value="NU">Niue</option>
+              <option value="MP">Nördliche Marianen</option>
+              <option value="NF">Norfolkinsel</option>
+              <option value="NO">Norwegen</option>
+              <option value="OM">Oman</option>
+
+              <option value="TL">Osttimor</option>
+              <option value="PK">Pakistan</option>
+              <option value="PS">Palästinensische Gebiete</option>
+              <option value="PW">Palau</option>
+              <option value="PA">Panama</option>
+              <option value="PG">Papua-Neuguinea</option>
+              <option value="PY">Paraguay</option>
+              <option value="PE">Peru</option>
+              <option value="PH">Philippinen</option>
+              <option value="PN">Pitcairn</option>
+              <option value="PL">Polen</option>
+              <option value="PT">Portugal</option>
+              <option value="PR">Puerto Rico</option>
+              <option value="KR">Republik Korea</option>
+              <option value="MD">Republik Moldau</option>
+              <option value="RE">Réunion</option>
+              <option value="RW">Ruanda</option>
+              <option value="RO">Rumänien</option>
+              <option value="RU">Russische Föderation</option>
+              <option value="SB">Salomonen</option>
+              <option value="ZM">Sambia</option>
+              <option value="WS">Samoa</option>
+              <option value="SM">San Marino</option>
+              <option value="ST">São Tomé und Príncipe</option>
+              <option value="SA">Saudi-Arabien</option>
+              <option value="SE">Schweden</option>
+              <option value="CH">Schweiz</option>
+              <option value="SN">Senegal</option>
+              <option value="RS">Serbien</option>
+              <option value="CS">Serbien und Montenegro</option>
+              <option value="SC">Seychellen</option>
+              <option value="SL">Sierra Leone</option>
+              <option value="ZW">Simbabwe</option>
+              <option value="SG">Singapur</option>
+              <option value="SK">Slowakei</option>
+              <option value="SI">Slowenien</option>
+              <option value="SO">Somalia</option>
+              <option value="HK">Sonderverwaltungszone Hongkong</option>
+              <option value="MO">Sonderverwaltungszone Macao</option>
+              <option value="ES">Spanien</option>
+              <option value="LK">Sri Lanka</option>
+              <option value="BL">St. Barthélemy</option>
+              <option value="SH">St. Helena</option>
+              <option value="KN">St. Kitts und Nevis</option>
+              <option value="LC">St. Lucia</option>
+              <option value="MF">St. Martin</option>
+              <option value="PM">St. Pierre und Miquelon</option>
+              <option value="VC">St. Vincent und die Grenadinen</option>
+              <option value="ZA">Südafrika</option>
+              <option value="SD">Sudan</option>
+              <option value="GS">Südgeorgien und die Südlichen Sandwichinseln</option>
+              <option value="SR">Suriname</option>
+              <option value="SJ">Svalbard und Jan Mayen</option>
+              <option value="SZ">Swasiland</option>
+              <option value="SY">Syrien</option>
+              <option value="TJ">Tadschikistan</option>
+              <option value="TW">Taiwan</option>
+              <option value="TZ">Tansania</option>
+              <option value="TH">Thailand</option>
+              <option value="TG">Togo</option>
+              <option value="TK">Tokelau</option>
+              <option value="TO">Tonga</option>
+              <option value="TT">Trinidad und Tobago</option>
+              <option value="TD">Tschad</option>
+              <option value="CZ">Tschechische Republik</option>
+              <option value="TN">Tunesien</option>
+              <option value="TR">Türkei</option>
+              <option value="TM">Turkmenistan</option>
+              <option value="TC">Turks- und Caicosinseln</option>
+              <option value="TV">Tuvalu</option>
+              <option value="UG">Uganda</option>
+              <option value="UA">Ukraine</option>
+              <option value="ZZ">Unbekannte oder ungültige Region</option>
+              <option value="HU">Ungarn</option>
+              <option value="UY">Uruguay</option>
+              <option value="UZ">Usbekistan</option>
+              <option value="VU">Vanuatu</option>
+              <option value="VA">Vatikanstadt</option>
+              <option value="VE">Venezuela</option>
+              <option value="AE">Vereinigte Arabische Emirate</option>
+              <option value="GB">Vereinigtes Königreich</option>
+              <option value="US">Vereinigte Staaten</option>
+              <option value="VN">Vietnam</option>
+              <option value="WF">Wallis und Futuna</option>
+              <option value="CX">Weihnachtsinsel</option>
+              <option value="EH">Westsahara</option>
+              <option value="CF">Zentralafrikanische Republik</option>
+              <option value="CY">Zypern</option>
+              <option value="AT">Österreich</option>
+            </select></div>
+        </label>
+      </div>
+    </fieldset><!-- donorData -->
+
+    <fieldset id="publicData">
+      <legend>Öffentliche Angaben</legend>
+
+      <div>
+
+        <div class="mb-6 form-group input-public_message ">
+          <label for="payment_public_message" class="flex flex-col space-y-1">
+            <span class="label">Anmerkung zur Spende (optional)</span>
+            <textarea rows="4" cols="30" maxlength="1000" name="payment[public_message]" class="input"
+              autocomplete="off" id="payment_public_message"></textarea> </label>
+        </div>
+
+      </div>
+    </fieldset>
+
+    <fieldset id="paymentMethodBox">
+      <legend>Zahlungsweise<p class="text-disabled"></p>
+      </legend>
+
+      <div>
+
+        <p id="noPaymentMethod" style="display: none;">Für Ihre Auswahl steht leider keine Zahlungsweise zur Verfügung.
+          Bitte ändern Sie den Rhythmus oder das Land.</p>
+        <div role="region" class="sr-only" aria-live="polite" id="payment_method_aria_live"></div>
+
+        <div id="paymentmethods" class="de">
+          <label for="eps" class="paymentmethod" countries="AT" data-available="true">
+            <input type="radio" name="paymentmethods" id="eps" rel="eps">
+            <span class="paymentmethod-visual">
+              <span role="img" aria-label="Mit EPS-Überweisung spenden" title="EPS-Überweisung"
+                class="paymentmethod-logo eps"></span>
+              <span aria-hidden="true" class="paymentmethod-label">
+                EPS-Überweisung </span>
+            </span>
+          </label>
+          <label for="sepa_direct_debit" class="paymentmethod"
+            countries="BE BG DK DE EE FI FR GR IE IT HR LV LT LU MT NL AT PL PT RO SE SK SI ES CZ HU CY IS LI NO"
+            data-available="true">
+            <input type="radio" name="paymentmethods" id="sepa_direct_debit" rel="sepa_direct_debit">
+            <span class="paymentmethod-visual">
+              <span role="img" aria-label="Mit SEPA Lastschrift spenden" title="SEPA Lastschrift"
+                class="paymentmethod-logo direct_debit"></span>
+              <span aria-hidden="true" class="paymentmethod-label">
+                SEPA Lastschrift </span>
+            </span>
+          </label>
+          <label for="paypal" class="paymentmethod" countries="" data-available="true" style="">
+            <input type="radio" name="paymentmethods" id="paypal" rel="paypal">
+            <span class="paymentmethod-visual">
+              <span role="img" aria-label="Mit PayPal spenden" title="PayPal" class="paymentmethod-logo paypal"></span>
+              <span aria-hidden="true" class="paymentmethod-label">
+                PayPal </span>
+            </span>
+          </label>
+          <label for="stripe_credit_card" class="paymentmethod creditcard-switch" countries="" data-available="true"
+            style="">
+            <input type="radio" name="paymentmethods" id="stripe_credit_card" rel="stripe_credit_card">
+            <span class="paymentmethod-visual">
+              <span role="img" aria-label="Mit Kreditkarte spenden" title="Kreditkarte"
+                class="paymentmethod-logo creditcard amex"></span>
+              <span aria-hidden="true" class="paymentmethod-label">
+                Kreditkarte </span>
+            </span>
+          </label>
+        </div><!-- #paymentmethods -->
+
+        <div id="bankAccountForm" style="display: none">
+          <p class="mt-6 mb-4">Bankverbindung:</p>
+
+          <div class="mb-6 form-group input-bank_account_owner ">
+            <label for="payment_bank_account_owner" class="flex flex-col space-y-1">
+              <span class="label">Kontoinhaber/-in&nbsp;*</span>
+              <input maxlength="150" type="text" name="payment[bank_account_owner]" class="input" autocomplete="off"
+                id="payment_bank_account_owner"> </label>
+          </div>
+
+          <div id="bankIbanRow">
+            <div class="mb-6 form-group input-bank_iban ">
+              <label for="payment_bank_iban" class="flex flex-col space-y-1">
+                <span class="label">IBAN&nbsp;*</span>
+                <input type="text" name="payment[bank_iban]" class="input" autocomplete="off" data-mask="iban"
+                  id="payment_bank_iban"> </label>
+            </div>
+
+          </div>
+          <p class="footnote">Hiermit stimme ich der Abbuchung der Spende zu und bestätige, dass ich Kontoinhaber/-in
+            bin.</p>
+        </div><!-- bankAccountForm -->
+
+        <div id="epsBankForm" style="display: block;">
+          <p class="mt-6 mb-4">EPS-Bankauswahl:</p>
+
+          <div class="mb-6 form-group input-eps_bank ">
+            <label for="payment_eps_bank" class="flex flex-col space-y-1">
+              <span class="label">Ihre Bank *</span>
+              <div class="select-wrapper"><select name="payment[eps_bank]" class="input" autocomplete="off"
+                  id="payment_eps_bank">
+                  <option value="" selected="selected">Bitte wählen</option>
+                  <option value="HAABAT2KXXX">Austrian Anadi Bank AG</option>
+                  <option value="BKAUATWWXXX">Bank Austria</option>
+                  <option value="SPBAATWWXXX">bank99 AG</option>
+                  <option value="SPAEAT2SXXX">Bankhaus Carl Spängler &amp; Co.AG</option>
+                  <option value="BAWAATWWXXX">BAWAG AG</option>
+                  <option value="BFKKAT2KXXX">BKS Bank AG</option>
+                  <option value="BTVAAT22XXX">BTV VIER LÄNDER BANK</option>
+                  <option value="OVLIAT21XXX">Dolomitenbank</option>
+                  <option value="EASYATW1XXX">easybank</option>
+                  <option value="ASPKAT2LXXX">Erste Bank und Sparkassen</option>
+                  <option value="HYPNATWWXXX">HYPO NOE LB für Niederösterreich u. Wien</option>
+                  <option value="OBLAAT2LXXX">HYPO Oberösterreich,Salzburg</option>
+                  <option value="HYPTAT22XXX">Hypo Tirol Bank AG</option>
+                  <option value="HYPVAT2BXXX">Hypo Vorarlberg Bank AG</option>
+                  <option value="EHBBAT2EXXX">HYPO-BANK BURGENLAND Aktiengesellschaft</option>
+                  <option value="MVOGAT22XXX">Marchfelder Bank</option>
+                  <option value="OBKLAT2LXXX">Oberbank AG</option>
+                  <option value="VSGKAT2KXXX">Posojilnica Bank eGen</option>
+                  <option value="ALPEAT22XXX">Raiffeisen Bankengruppe Österreich</option>
+                  <option value="BSSWATWWXXX">Schelhammer Capital Bank AG</option>
+                  <option value="SCHOATWWXXX">Schoellerbank AG</option>
+                  <option value="SPADATW1XXX">Sparda Bank Wien</option>
+                  <option value="VBOEATWWGRA">Volksbanken</option>
+                  <option value="VKBLAT2LXXX">Volkskreditbank AG</option>
+                  <option value="BWFBATW1XXX">Österreichische Ärzte- und Apothekerbank</option>
+                </select></div>
+            </label>
+          </div>
+
+        </div>
+
+        <div id="creditCardForm" style="display: none">
+          <p class="mt-6 mb-4">Kreditkarten Details:</p>
+
+
+          <div class="mb-6 form-group input-credit_card_owner ">
+            <label for="payment_credit_card_owner" class="flex flex-col space-y-1">
+              <span class="label">Karteninhaber/-in&nbsp;*</span>
+              <input autocomplete="off" type="text" name="payment[credit_card_owner]" class="input"
+                id="payment_credit_card_owner"> </label>
+          </div>
+
+
+          <div class="form-group mb-6">
+            <label for="payment_credit_card_number" class="control-label">Kartennummer&nbsp;*</label>
+            <div id="payment_credit_card_number" class="StripeElement StripeElement--empty">
+              <div class="__PrivateStripeElement"
+                style="margin: 0px !important; padding: 0px !important; border: none !important; display: block !important; background: transparent !important; position: relative !important; opacity: 1 !important;">
+                <iframe name="__privateStripeFrame3633" frameborder="0" allowtransparency="true" scrolling="no"
+                  role="presentation" allow="payment *"
+                  src="https://js.stripe.com/v3/elements-inner-card-736ecc678aa480052985ee0953c8388d.html#__shared_params__[version]=v3&amp;__shared_params__[light_experiment_assignments]=%7B%22token%22%3A%2206d3b815-c410-4d3e-8ff3-76b9b370a0fe%22%2C%22assignments%22%3A%7B%22elements_skeleton_without_loader_frame_v2%22%3A%22treatment%22%7D%7D&amp;locale=de&amp;wait=false&amp;mids[guid]=NA&amp;mids[muid]=NA&amp;mids[sid]=NA&amp;elementId=cardNumber-db901769-bdab-4f71-b3b4-01e92c42041d&amp;showIcon=true&amp;style[base][color]=rgb(0%2C+0%2C+0)&amp;style[base][fontFamily]=neue-haas-grotesk%2C+sans-serif&amp;style[base][fontSize]=16px&amp;style[base][fontStyle]=normal&amp;style[base][lineHeight]=24px&amp;style[invalid][color]=rgb(0%2C+0%2C+0)&amp;rtl=false&amp;componentName=cardNumber&amp;keyMode=live&amp;apiKey=pk_live_a9FYPQU5rCYUFVAV5117uxNa&amp;frameMessagingStrategy=postMessage&amp;referrer=https%3A%2F%2Fsecure.fundraisingbox.com%2Fapp%2Fpayment%3Fhash%3D20f0txlkd2500zcq%26amount%3D100%26interval%3D0%26fb_project_id%3D54652%26fb_project_id%3D54652%26amount%3D100%26c_amount%3D%26interval%3D0%23https%253A%252F%252Fwww.diakonie.at%252Fspenden%252Fmeine-spende%253Ffb_project_id%253D54652%2526amount%253D100%2526c_amount%253D%2526interval%253D0&amp;controllerId=__privateStripeController3631"
+                  title="Sicherer Eingaberahmen für Kartennummer"
+                  style="border: 0px !important; margin: 0px !important; padding: 0px !important; width: 1px !important; min-width: 100% !important; overflow: hidden !important; display: block !important; user-select: none !important; transform: translate(0px) !important; color-scheme: light only !important; height: 24px;"></iframe><input
+                  class="__PrivateStripeElement-input" aria-hidden="true" aria-label=" " autocomplete="false"
+                  maxlength="1"
+                  style="border: none !important; display: block !important; position: absolute !important; height: 1px !important; top: -1px !important; left: 0px !important; padding: 0px !important; margin: 0px !important; width: 100% !important; opacity: 0 !important; background: transparent !important; pointer-events: none !important; font-size: 16px !important;">
+                <div
+                  style="display: block !important; position: absolute !important; top: 50% !important; right: 0px !important; width: 0px !important; margin: 0px !important; padding: 0px !important; border: 0px !important; background: none !important; opacity: 1 !important; overflow: hidden !important; pointer-events: auto !important; transition: none !important;">
+                  <iframe name="cardNumberButton3637" frameborder="0" allowtransparency="true" scrolling="no"
+                    src="https://js.stripe.com/v3/elements-inner-link-button-for-card-baaa65fad4ae6cc2cc7f62ca85df53ef.html#locale=de&amp;style[foregroundColor]=rgb(0%2C+0%2C+0)&amp;frameId=__privateStripeFrame3633&amp;publishableKey=pk_live_a9FYPQU5rCYUFVAV5117uxNa&amp;stripeAccount=acct_1JkoaCBYyZ3QYNjy&amp;stripeJsId=06d3b815-c410-4d3e-8ff3-76b9b370a0fe&amp;controllerId=__privateStripeController3631&amp;mids[guid]=NA&amp;mids[muid]=NA&amp;mids[sid]=NA&amp;component=cardNumber&amp;elementId=cardNumber-db901769-bdab-4f71-b3b4-01e92c42041d"
+                    style="margin: 0px !important; user-select: none !important; transform: translate(0px) !important; color-scheme: light only !important; display: block !important; position: absolute !important; top: 0px !important; right: 0px !important; height: 0px !important; width: var(--stripeElementWidth) !important; padding: 0px !important; border: 0px !important; overflow: hidden !important; opacity: 1 !important;"></iframe>
+                </div>
+              </div>
+            </div>
+            <input readonly="readonly" type="text" name="payment[credit_card_number_hidden]" class="readonly disabled"
+              id="payment_credit_card_number_hidden" style="display: none;">
+          </div>
+
+          <div class="form-row grid grid-cols-1 sm:grid-cols-2 sm:gap-4">
+            <div class="form-group mb-6 sm:mb-0">
+              <label for="payment_credit_card_secure_id" class="control-label">Prüfnummer&nbsp;*</label>
+              <div id="payment_credit_card_secure_id" class="creditCardSecureId StripeElement StripeElement--empty">
+                <div class="__PrivateStripeElement"
+                  style="margin: 0px !important; padding: 0px !important; border: none !important; display: block !important; background: transparent !important; position: relative !important; opacity: 1 !important;">
+                  <iframe name="__privateStripeFrame3634" frameborder="0" allowtransparency="true" scrolling="no"
+                    role="presentation" allow="payment *"
+                    src="https://js.stripe.com/v3/elements-inner-card-736ecc678aa480052985ee0953c8388d.html#__shared_params__[version]=v3&amp;__shared_params__[light_experiment_assignments]=%7B%22token%22%3A%2206d3b815-c410-4d3e-8ff3-76b9b370a0fe%22%2C%22assignments%22%3A%7B%22elements_skeleton_without_loader_frame_v2%22%3A%22treatment%22%7D%7D&amp;locale=de&amp;wait=false&amp;mids[guid]=NA&amp;mids[muid]=NA&amp;mids[sid]=NA&amp;elementId=cardCvc-01b94c44-246e-4698-b56e-094137821f2f&amp;style[base][color]=rgb(0%2C+0%2C+0)&amp;style[base][fontFamily]=neue-haas-grotesk%2C+sans-serif&amp;style[base][fontSize]=16px&amp;style[base][fontStyle]=normal&amp;style[base][lineHeight]=24px&amp;style[invalid][color]=rgb(0%2C+0%2C+0)&amp;rtl=false&amp;componentName=cardCvc&amp;keyMode=live&amp;apiKey=pk_live_a9FYPQU5rCYUFVAV5117uxNa&amp;frameMessagingStrategy=postMessage&amp;referrer=https%3A%2F%2Fsecure.fundraisingbox.com%2Fapp%2Fpayment%3Fhash%3D20f0txlkd2500zcq%26amount%3D100%26interval%3D0%26fb_project_id%3D54652%26fb_project_id%3D54652%26amount%3D100%26c_amount%3D%26interval%3D0%23https%253A%252F%252Fwww.diakonie.at%252Fspenden%252Fmeine-spende%253Ffb_project_id%253D54652%2526amount%253D100%2526c_amount%253D%2526interval%253D0&amp;controllerId=__privateStripeController3631"
+                    title="Sicherer Eingaberahmen für CVC-Prüfziffer"
+                    style="border: 0px !important; margin: 0px !important; padding: 0px !important; width: 1px !important; min-width: 100% !important; overflow: hidden !important; display: block !important; user-select: none !important; transform: translate(0px) !important; color-scheme: light only !important; height: 24px;"></iframe><input
+                    class="__PrivateStripeElement-input" aria-hidden="true" aria-label=" " autocomplete="false"
+                    maxlength="1"
+                    style="border: none !important; display: block !important; position: absolute !important; height: 1px !important; top: -1px !important; left: 0px !important; padding: 0px !important; margin: 0px !important; width: 100% !important; opacity: 0 !important; background: transparent !important; pointer-events: none !important; font-size: 16px !important;">
+                  <div
+                    style="display: block !important; position: absolute !important; top: 50% !important; right: 0px !important; width: 0px !important; margin: 0px !important; padding: 0px !important; border: 0px !important; background: none !important; opacity: 1 !important; overflow: hidden !important; pointer-events: auto !important; transition: none !important;">
+                    <iframe name="cardCvcButton3639" frameborder="0" allowtransparency="true" scrolling="no"
+                      src="https://js.stripe.com/v3/elements-inner-link-button-for-card-baaa65fad4ae6cc2cc7f62ca85df53ef.html#locale=de&amp;style[foregroundColor]=rgb(0%2C+0%2C+0)&amp;frameId=__privateStripeFrame3633&amp;publishableKey=pk_live_a9FYPQU5rCYUFVAV5117uxNa&amp;stripeAccount=acct_1JkoaCBYyZ3QYNjy&amp;stripeJsId=06d3b815-c410-4d3e-8ff3-76b9b370a0fe&amp;controllerId=__privateStripeController3631&amp;mids[guid]=NA&amp;mids[muid]=NA&amp;mids[sid]=NA&amp;component=cardCvc&amp;elementId=cardCvc-01b94c44-246e-4698-b56e-094137821f2f"
+                      style="margin: 0px !important; user-select: none !important; transform: translate(0px) !important; color-scheme: light only !important; display: block !important; position: absolute !important; top: 0px !important; right: 0px !important; height: 0px !important; width: var(--stripeElementWidth) !important; padding: 0px !important; border: 0px !important; overflow: hidden !important; opacity: 1 !important;"></iframe>
+                  </div>
+                </div>
+              </div>
+              <input readonly="readonly" type="text" name="payment[credit_card_secure_id_hidden]"
+                class="readonly disabled creditCardSecureId" id="payment_credit_card_secure_id_hidden"
+                style="display: none;"> <span class="footnote">
+                Die Prüfnummer ist die dreistellige Zahl auf der Rückseite Ihrer Kreditkarte. </span>
+            </div>
+            <div class="form-group">
+              <label for="payment_credit_card_expiry" class="control-label">Gültig bis&nbsp;*</label>
+              <div>
+                <div id="payment_credit_card_expiry" class="creditCardExpiry StripeElement StripeElement--empty">
+                  <div class="__PrivateStripeElement"
+                    style="margin: 0px !important; padding: 0px !important; border: none !important; display: block !important; background: transparent !important; position: relative !important; opacity: 1 !important;">
+                    <iframe name="__privateStripeFrame3635" frameborder="0" allowtransparency="true" scrolling="no"
+                      role="presentation" allow="payment *"
+                      src="https://js.stripe.com/v3/elements-inner-card-736ecc678aa480052985ee0953c8388d.html#__shared_params__[version]=v3&amp;__shared_params__[light_experiment_assignments]=%7B%22token%22%3A%2206d3b815-c410-4d3e-8ff3-76b9b370a0fe%22%2C%22assignments%22%3A%7B%22elements_skeleton_without_loader_frame_v2%22%3A%22treatment%22%7D%7D&amp;locale=de&amp;wait=false&amp;mids[guid]=NA&amp;mids[muid]=NA&amp;mids[sid]=NA&amp;elementId=cardExpiry-ee2bff6f-d286-489e-a0c2-558ef6067cc9&amp;style[base][color]=rgb(0%2C+0%2C+0)&amp;style[base][fontFamily]=neue-haas-grotesk%2C+sans-serif&amp;style[base][fontSize]=16px&amp;style[base][fontStyle]=normal&amp;style[base][lineHeight]=24px&amp;style[invalid][color]=rgb(0%2C+0%2C+0)&amp;rtl=false&amp;componentName=cardExpiry&amp;keyMode=live&amp;apiKey=pk_live_a9FYPQU5rCYUFVAV5117uxNa&amp;frameMessagingStrategy=postMessage&amp;referrer=https%3A%2F%2Fsecure.fundraisingbox.com%2Fapp%2Fpayment%3Fhash%3D20f0txlkd2500zcq%26amount%3D100%26interval%3D0%26fb_project_id%3D54652%26fb_project_id%3D54652%26amount%3D100%26c_amount%3D%26interval%3D0%23https%253A%252F%252Fwww.diakonie.at%252Fspenden%252Fmeine-spende%253Ffb_project_id%253D54652%2526amount%253D100%2526c_amount%253D%2526interval%253D0&amp;controllerId=__privateStripeController3631"
+                      title="Sicherer Eingaberahmen für Ablaufdatum"
+                      style="border: 0px !important; margin: 0px !important; padding: 0px !important; width: 1px !important; min-width: 100% !important; overflow: hidden !important; display: block !important; user-select: none !important; transform: translate(0px) !important; color-scheme: light only !important; height: 24px;"></iframe><input
+                      class="__PrivateStripeElement-input" aria-hidden="true" aria-label=" " autocomplete="false"
+                      maxlength="1"
+                      style="border: none !important; display: block !important; position: absolute !important; height: 1px !important; top: -1px !important; left: 0px !important; padding: 0px !important; margin: 0px !important; width: 100% !important; opacity: 0 !important; background: transparent !important; pointer-events: none !important; font-size: 16px !important;">
+                    <div
+                      style="display: block !important; position: absolute !important; top: 50% !important; right: 0px !important; width: 0px !important; margin: 0px !important; padding: 0px !important; border: 0px !important; background: none !important; opacity: 1 !important; overflow: hidden !important; pointer-events: auto !important; transition: none !important;">
+                      <iframe name="cardExpiryButton3638" frameborder="0" allowtransparency="true" scrolling="no"
+                        src="https://js.stripe.com/v3/elements-inner-link-button-for-card-baaa65fad4ae6cc2cc7f62ca85df53ef.html#locale=de&amp;style[foregroundColor]=rgb(0%2C+0%2C+0)&amp;frameId=__privateStripeFrame3633&amp;publishableKey=pk_live_a9FYPQU5rCYUFVAV5117uxNa&amp;stripeAccount=acct_1JkoaCBYyZ3QYNjy&amp;stripeJsId=06d3b815-c410-4d3e-8ff3-76b9b370a0fe&amp;controllerId=__privateStripeController3631&amp;mids[guid]=NA&amp;mids[muid]=NA&amp;mids[sid]=NA&amp;component=cardExpiry&amp;elementId=cardExpiry-ee2bff6f-d286-489e-a0c2-558ef6067cc9"
+                        style="margin: 0px !important; user-select: none !important; transform: translate(0px) !important; color-scheme: light only !important; display: block !important; position: absolute !important; top: 0px !important; right: 0px !important; height: 0px !important; width: var(--stripeElementWidth) !important; padding: 0px !important; border: 0px !important; overflow: hidden !important; opacity: 1 !important;"></iframe>
+                    </div>
+                  </div>
+                </div>
+                <input readonly="readonly" type="text" name="payment[credit_card_expiry_hidden]"
+                  class="readonly disabled creditCardExpiry" id="payment_credit_card_expiry_hidden"
+                  style="display: none;">
+              </div>
+            </div>
+          </div>
+
+          <p style="display:none;">
+            <a href="#" id="resetCreditCardFieldsLink">
+              Möchten Sie die Kreditkarte ändern?»
+            </a>
+          </p>
+        </div><!-- creditCardForm -->
+
+      </div>
+    </fieldset><!-- #paymentMethodBox -->
+
+    <fieldset id="additionalSettings">
+      <fieldset class="mb-2 flex flex-col space-y-1 form-group input-donation_custom_field_8543 newsletter"
+        aria-labelledby="label-fieldset-donation_custom_field_8543">
+        <span id="label-fieldset-donation_custom_field_8543" class="label">Möchten Sie mit dem Newsletter informiert
+          bleiben?&nbsp;*</span>
+        <div data-hide-mobile="0" class="radio_list">
+          <div data-hide-mobile="0" class="radio"><input data-hide-mobile="0" name="payment[donation_custom_field_8543]"
+              type="radio" value="Ja" id="payment_donation_custom_field_8543_Ja" class="input-radio"
+              required="required"><label data-hide-mobile="0" for="payment_donation_custom_field_8543_Ja">Ja<span
+                class="icon" aria-hidden="true"></span></label></div>
+          <div data-hide-mobile="0" class="radio"><input data-hide-mobile="0" name="payment[donation_custom_field_8543]"
+              type="radio" value="Nein" id="payment_donation_custom_field_8543_Nein" class="input-radio"
+              required="required"><label data-hide-mobile="0" for="payment_donation_custom_field_8543_Nein">Nein<span
+                class="icon" aria-hidden="true"></span></label></div>
+        </div>
+      </fieldset>
+      <legend>Weitere Angaben</legend>
+      <div>
+
+        <div class="mb-2 form-group input-is_privacy_accepted ">
+          <div class="flex">
+            <label for="payment_is_privacy_accepted" class="flex items-start space-x-2 pr-2">
+              <input class="input-checkbox" type="checkbox" name="payment[is_privacy_accepted]" required="required"
+                id="payment_is_privacy_accepted"> <span class="label">
+                Ich nehme die <a href="https://www.diakonie.at/datenschutzerklaerung"
+                  target="_blank">Datenschutzerklärung</a> zur Kenntnis. * </span>
+            </label>
+
+          </div>
+
+
+        </div>
+
+      </div>
+    </fieldset><!-- additionalSettings -->
+
+    <div id="securityBox" class="my-4 p-4">
+      <div class="relative rounded-md p-4 md:pl-28">
+
+        <div class="flex items-center space-x-4 md:space-x-0 mb-4">
+          <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 24 24"
+            aria-hidden="true"
+            class="shrink-0 md:absolute md:left-14 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 w-10 h-10 md:w-20 md:h-20">
+            <title>lock_outline</title>
+            <path fill="currentColor"
+              d="M18 20.016v-10.031h-12v10.031h12zM8.906 6v2.016h6.188v-2.016q0-1.266-0.914-2.18t-2.18-0.914-2.18 0.914-0.914 2.18zM18 8.016q0.797 0 1.406 0.586t0.609 1.383v10.031q0 0.797-0.609 1.383t-1.406 0.586h-12q-0.797 0-1.406-0.586t-0.609-1.383v-10.031q0-0.797 0.609-1.383t1.406-0.586h0.984v-2.016q0-2.063 1.477-3.539t3.539-1.477 3.539 1.477 1.477 3.539v2.016h0.984zM12 17.016q-0.797 0-1.406-0.609t-0.609-1.406 0.609-1.406 1.406-0.609 1.406 0.609 0.609 1.406-0.609 1.406-1.406 0.609z">
+            </path>
+          </svg>
+          <p class="text-xl">
+            Steuerliche Absetzbarkeit: <br>
+          </p>
+        </div>
+        <p>
+          Bitte geben Sie Ihr Geburtsdatum an, damit Ihre Spende für Sie steuerlich absetzbar ist. </p>
+
+      </div>
+    </div>
+
+    <div class="my-6 p-4">
+
+      <input type="hidden" name="payment[credit_card_token]" id="payment_credit_card_token" value=""><input
+        type="hidden" name="payment[credit_card_network]" id="payment_credit_card_network"><input type="hidden"
+        name="payment[token]" id="payment_token"
+        value="20f0txlkd2500zcqfdsb3b0rvdg5sc2f6lgjthcxpit1ny3figwzs32gjaej77vb"><input type="hidden"
+        name="payment[parent_url]" id="payment_parent_url"
+        value="https://www.diakonie.at/spenden/meine-spende?fb_project_id=54652&amp;amount=100&amp;c_amount=&amp;interval=0"><input
+        type="hidden" name="payment[success_redirect_url]" id="payment_success_redirect_url"><input type="hidden"
+        name="payment[failure_redirect_url]" id="payment_failure_redirect_url"><input type="hidden"
+        name="payment[fb_sci]" id="payment_fb_sci"><input type="hidden" name="payment[element_hash]"
+        id="payment_element_hash">
+      <div class="select-wrapper"><select name="payment[payment_method]" style="display: none;"
+          id="payment_payment_method">
+          <option value="eps">EPS-Überweisung</option>
+          <option value="sepa_direct_debit">SEPA Lastschrift</option>
+          <option value="paypal">PayPal</option>
+          <option value="stripe_credit_card">Kreditkarte</option>
+        </select></div>
+      <input class="button" type="submit" id="submitForm" value="Jetzt spenden!">
+
+      <div class="footnote my-4">* Pflichtfeld</div>
+
+      <div class="form-error-message error-banner alert my-6" role="alert" aria-live="polite" style="display: none;">
+        Es sind Fehler aufgetreten. Bitte überprüfen Sie das Formular.<br>
+      </div>
+    </div>
+
+  </form>
+</body>
+
+</html>
