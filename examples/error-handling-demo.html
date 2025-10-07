@@ -97,13 +97,11 @@
         <div id="dynamic-result"></div>
     </div>
 
-    <!-- Include StepperJS -->
-    <script type="module">
-        import { MultiStepForm, initializeWhenReady } from '../dist/stepper.es.js';
-        
-        // Make available globally for demo
-        window.MultiStepForm = MultiStepForm;
-        window.initializeWhenReady = initializeWhenReady;
+    <!-- Include StepperJS (UMD build) -->
+    <script src="/dist/stepper.umd.js"></script>
+    <script>
+        // Access from global namespace
+        const { MultiStepForm, initializeWhenReady } = window.StepperJS;
         
         // Test functions
         window.testValidForm = function() {

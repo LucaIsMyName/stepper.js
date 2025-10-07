@@ -140,13 +140,12 @@
         <!-- Form will be loaded here by third-party script -->
     </div>
 
-    <!-- CDN Version (for production use) -->
-    <script src="https://unpkg.com/@lucamack/stepper-js@latest/dist/stepper.umd.js"></script>
+    <!-- Use local UMD build for development -->
+    <script src="/dist/stepper.umd.js"></script>
     
-    <!-- For development, use local build -->
-    <script type="module">
-        // Import from local build for development
-        import { MultiStepForm, initializeWhenReady } from '../dist/stepper.es.js';
+    <script>
+        // Access from global namespace
+        const { MultiStepForm, initializeWhenReady } = window.StepperJS;
         
         // Configuration for FundraisingBox form
         const stepperConfig = {
@@ -215,7 +214,7 @@
 
         function simulateFormLoad() {
             // In real scenario, this would be loaded by FundraisingBox script
-            fetch('../blueprint/fundraisingboxexample.html')
+            fetch('/blueprint/fundraisingboxexample.html')
                 .then(response => response.text())
                 .then(html => {
                     // Extract just the form content

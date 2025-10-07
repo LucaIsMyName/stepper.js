@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>UMD Test</title>
+</head>
+<body>
+    <h1>Testing UMD Build</h1>
+    <div id="output"></div>
+    
+    <script src="./dist/stepper.umd.js"></script>
+    <script>
+        const output = document.getElementById('output');
+        
+        console.log('window.StepperJS:', window.StepperJS);
+        
+        if (window.StepperJS) {
+            output.innerHTML += '<p>✅ StepperJS loaded</p>';
+            
+            if (window.StepperJS.MultiStepForm) {
+                output.innerHTML += '<p>✅ MultiStepForm available</p>';
+            } else {
+                output.innerHTML += '<p>❌ MultiStepForm NOT available</p>';
+            }
+            
+            if (window.StepperJS.initializeWhenReady) {
+                output.innerHTML += '<p>✅ initializeWhenReady available</p>';
+            } else {
+                output.innerHTML += '<p>❌ initializeWhenReady NOT available</p>';
+            }
+            
+            // List all available exports
+            output.innerHTML += '<h3>Available exports:</h3>';
+            output.innerHTML += '<ul>';
+            Object.keys(window.StepperJS).forEach(key => {
+                output.innerHTML += `<li>${key}: ${typeof window.StepperJS[key]}</li>`;
+            });
+            output.innerHTML += '</ul>';
+            
+        } else {
+            output.innerHTML += '<p>❌ StepperJS NOT loaded</p>';
+        }
+    </script>
+</body>
+</html>

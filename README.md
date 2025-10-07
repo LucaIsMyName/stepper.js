@@ -153,11 +153,50 @@ interface MultiStepConfig {
   scrollOffset?: number;             // Scroll offset in pixels (default: 20)
   buttonClasses?: ButtonClasses;     // Custom CSS classes for buttons
 }
+
+interface StepConfig {
+  selector: string;                  // CSS selector for step container
+  validate?: boolean;                // Validate step on change (default: false)
+}
+
+interface ButtonLabels {
+  next?: string;                     // Next button text
+  prev?: string;                     // Previous button text
+  submit?: string;                   // Submit button text
+}
+
+interface ValidationFunction {
+  (fields: NodeListOf<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>): boolean; // Custom validation function
+}
+
+interface StepChangeCallback {
+  (current: number, previous: number): void; // Step change callback
+}
+
+interface ErrorCallback {
+  (errors: [
+    {
+      step: number;                      // Step index (0-based)
+      field: string;                     // Field name
+      message: string;                   // Error message
+    }
+  ]): void; // Error callback
+}
+
+interface BeforeChangeCallback {
+  (current: number, next: number): boolean; // Pre-step-change callback
+}
+
+interface ButtonClasses {
+  prev?: string;                     // Previous button class
+  next?: string;                     // Next button class
+  submit?: string;                   // Submit button class
+}
 ```
 
 ### Public Methods
 
-```typescript
+```js
 // Navigation
 stepper.goToStep(2);                    // Go to specific step
 stepper.nextStep();                     // Go to next step
@@ -198,7 +237,7 @@ StepperJS is completely unstyled by default. It adds these CSS classes that you 
 
 ### Custom Validation
 
-```typescript
+```js
 const stepper = new MultiStepForm({
   formSelector: '#form',
   steps: [{ selector: '.step-1' }],
@@ -216,7 +255,7 @@ const stepper = new MultiStepForm({
 
 ### Server-Side Validation
 
-```typescript
+```js
 // Handle form submission
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -239,7 +278,7 @@ form.addEventListener('submit', async (e) => {
 
 ### Event Handling
 
-```typescript
+```js
 const stepper = new MultiStepForm({
   formSelector: '#form',
   steps: [/* ... */],
@@ -298,13 +337,13 @@ steps.forEach(selector => {
 ```
 
 #### **❌ Steps Not Hiding/Showing**
-```javascript
-// Problem: CSS conflicts with display property
+```css
+/* Problem: CSS conflicts with display property */
 .my-step {
   display: block !important; /* Overrides stepper */
 }
 
-// Solution: Use more specific CSS or avoid !important
+/* Solution: Use more specific CSS or avoid !important */
 .stepper-hidden {
   display: none !important;
 }

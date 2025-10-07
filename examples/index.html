@@ -149,9 +149,10 @@
         </div>
     </form>
     
-    <script type="module">
-        // Import from the built library
-        import { MultiStepForm } from '../dist/stepper.es.js';
+    <script src="/dist/stepper.umd.js"></script>
+    <script>
+        // Access from global namespace
+        const { MultiStepForm } = window.StepperJS;
         
         // Initialize the multi-step form
         const stepper = new MultiStepForm({
