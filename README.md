@@ -13,7 +13,7 @@ A TypeScript multi-step form library that works with any existing form. Zero dep
 - **🔧 TypeScript-first** - Full type safety and IntelliSense support
 - **🪶 Lightweight** - <5KB gzipped, zero dependencies
 - **🎨 Unstyled** - Bring your own CSS, works with any design system
-- **✅ Validation ready** - HTML5 validation + custom validation support
+- **✅ Validation ready** - HTML5 validation + custom validation functions + server-side error handling
 - **🔄 Server-side errors** - Handle and display backend validation errors
 - **♿ Accessible** - ARIA attributes and keyboard navigation
 - **📊 Progress tracking** - Built-in step completion tracking
@@ -76,6 +76,8 @@ StepperJS works with **any HTML form** that has:
 - A `<form>` element (can be selected by any CSS selector)
 - Container elements for each step (divs, fieldsets, sections, etc.)
 - Standard form fields (input, select, textarea)
+
+The library is designed to be non-intrusive - it doesn't modify your form structure, only adds navigation functionality and validation handling.
 
 ### **🏗️ Required Structure**
 ```html
@@ -156,7 +158,9 @@ interface MultiStepConfig {
 
 interface StepConfig {
   selector: string;                  // CSS selector for step container
-  validate?: boolean;                // Validate step on change (default: false)
+  validate?: boolean;                // Validate step on change (default: true)
+  prevButton?: string;               // Custom text for previous button on this step
+  nextButton?: string;               // Custom text for next button on this step
 }
 
 interface ButtonLabels {
@@ -234,6 +238,30 @@ StepperJS is completely unstyled by default. It adds these CSS classes that you 
 ```
 
 ## 🔧 Advanced Usage
+
+### Validation System
+
+StepperJS offers a comprehensive validation system with multiple layers:
+
+1. **HTML5 Validation** (Default)
+   - When `validate: true` is set for a step (default), the library uses the browser's native HTML5 validation
+   - This includes checking attributes like `required`, `pattern`, `min`, `max`, `minlength`, `maxlength`, etc.
+   - The library calls `field.checkValidity()` and `field.reportValidity()` to utilize native validation UI
+
+2. **Custom Validation Functions**
+   - You can provide a custom validation function to implement more complex validation logic
+   - This function receives all form fields in the current step and must return a boolean
+   - Custom validation overrides the default HTML5 validation
+
+3. **Server-Side Error Handling**
+   - After form submission, you can display server-side validation errors with `showServerErrors()`
+   - This maps errors to specific fields and steps, and automatically navigates to the first step with errors
+
+4. **Validation Utilities**
+   - The library includes helper functions for common validation scenarios:
+     - `isValidEmail()` - Email format validation
+     - `isValidPhone()` - Basic phone number validation
+     - Various validation rules in the `validationRules` object
 
 ### Custom Validation
 
@@ -409,14 +437,49 @@ Check out the `/examples` directory for complete working examples:
 - **Basic Example** - Simple 3-step form with validation
 - **FundraisingBox Example** - Real-world integration with third-party donation forms
 - **CDN Usage** - Using StepperJS via CDN with dynamic forms
-- **Advanced Example** - Custom validation, server errors, progress bar
-- **Framework Examples** - Integration with React, Vue, Angular
+- **Error Handling Demo** - Server-side error handling examples
+
+### Running Examples Locally
+
+The project includes a simple server script to run the examples:
+
+```bash
+# Using the included server script
+node serve-examples.js
+
+# Or using Vite for development
+npx vite examples --host
+```
+
+The server will start at http://localhost:3000/ with the following examples available:
+- http://localhost:3000/examples/basic.html
+- http://localhost:3000/examples/cdn-usage.html
+- http://localhost:3000/examples/error-handling-demo.html
+- http://localhost:3000/examples/fundraisingbox-example.html
 
 ## 🔄 Third-Party Form Integration
 
 StepperJS is designed to work seamlessly with forms loaded by third-party scripts (like FundraisingBox, Typeform, etc.).
 
 ### Dynamic Form Loading
+
+StepperJS provides several methods for handling dynamically loaded forms:
+
+1. **`initializeWhenReady()`** - Basic polling for form availability
+2. **`initializeOnDOMReady()`** - Waits for DOMContentLoaded event before initializing
+3. **`initializeWithObserver()`** - Uses MutationObserver for better performance
+
+All these methods accept the same configuration options:
+
+```typescript
+interface DynamicLoaderOptions {
+  timeout?: number;           // Maximum time to wait (default: 10000ms)
+  pollInterval?: number;      // Polling interval (default: 100ms)
+  onInitialized?: Function;   // Callback when initialized
+  onTimeout?: Function;       // Callback when timeout reached
+  waitForSelectors?: string[]; // Additional selectors to wait for
+}
+```
 
 ```javascript
 import { initializeWhenReady } from '@lucaismyname/stepper-js';
@@ -501,7 +564,69 @@ const stepper = new MultiStepForm({
 });
 ```
 
-## 📄 License
+## 📎 Project Structure
+
+```
+src/
+├── MultiStepForm.ts   # Main class implementation
+├── DynamicLoader.ts   # Dynamic form loading utilities
+├── validation.ts     # Validation utilities
+├── utils.ts          # Helper functions
+├── types.ts          # TypeScript interfaces
+└── index.ts          # Entry point and exports
+
+examples/            # Example implementations
+dist/                # Built files (after build)
+```
+
+## 💿 Build Commands
+
+```bash
+# Install dependencies
+npm install
+
+# Development mode
+npm run dev
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
+
+# Run examples server
+node serve-examples.js
+npm run serve-examples
+```
+
+The build process creates multiple output formats:
+- ESM: `dist/stepper.es.js`
+- CommonJS: `dist/stepper.cjs.js`
+- UMD: `dist/stepper.umd.js` (for direct browser usage)
+- TypeScript declarations: `dist/*.d.ts` (full type definitions for all exports)
+- TypeScript source files: `dist/src/*.ts` (original TypeScript source code)
+
+### TypeScript Support
+
+This library is built with TypeScript and provides comprehensive type definitions:
+
+```typescript
+// Import with full TypeScript support
+import { MultiStepForm, ValidationError } from '@lucaismyname/stepper-js';
+
+// All interfaces and types are exported
+import type { MultiStepConfig, StepConfig } from '@lucaismyname/stepper-js';
+
+// Example with type safety
+const config: MultiStepConfig = {
+  formSelector: '#my-form',
+  steps: [
+    { selector: '.step-1', validate: true }
+  ]
+};
+```
+
+## 📝 License
 
 MIT © [Luca Mack](https://github.com/LucaIsMyName)
 

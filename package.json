@@ -1,6 +1,6 @@
 {
   "name": "@lucaismyname/stepper-js",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "A lightweight, TypeScript-first multi-step form library that works with any existing form",
   "publishConfig": {
     "access": "public"
@@ -21,9 +21,11 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "tsc && vite build && npm run copy-ts-sources",
+    "copy-ts-sources": "mkdir -p dist/src && cp -r src/*.ts dist/src/",
     "preview": "vite preview",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "serve-examples": "node serve-examples.js"
   },
   "repository": {
     "type": "git",
