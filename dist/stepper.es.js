@@ -475,7 +475,7 @@ async function animateStepTransition(oldStep, newStep, config, direction) {
 }
 function getDefaultAnimationConfig() {
   return {
-    type: "fade",
+    type: "none",
     duration: 300,
     easing: "ease-in-out"
   };

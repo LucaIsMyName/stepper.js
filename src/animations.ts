@@ -334,7 +334,7 @@ export async function animateStepTransition(
  */
 export function getDefaultAnimationConfig(): AnimationConfig {
   return {
-    type: 'fade',
+    type: 'none',
     duration: 300,
     easing: 'ease-in-out'
   };
