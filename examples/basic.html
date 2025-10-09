@@ -11,6 +11,40 @@
             margin: 0 auto;
             padding: 20px;
         }
+
+        .animation-controls {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .animation-controls h3 {
+            margin-top: 0;
+            font-size: 16px;
+        }
+
+        .animation-controls button {
+            padding: 8px 16px;
+            margin: 5px;
+            border: 2px solid #007bff;
+            background: white;
+            color: #007bff;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .animation-controls button.active {
+            background: #007bff;
+            color: white;
+        }
+
+        .animation-controls button:hover {
+            background: #0056b3;
+            border-color: #0056b3;
+            color: white;
+        }
         
         .form-step {
             padding: 20px;
@@ -77,6 +111,15 @@
 </head>
 <body>
     <h1>StepperJS - Basic Multi-Step Form</h1>
+
+    <div class="animation-controls">
+        <h3>🎬 Animation Type</h3>
+        <button id="anim-fade" class="active">Fade</button>
+        <button id="anim-slide-h">Slide Horizontal</button>
+        <button id="anim-slide-hr">Slide Horizontal Reverse</button>
+        <button id="anim-slide-v">Slide Vertical</button>
+        <button id="anim-none">No Animation</button>
+    </div>
     
     <form id="multi-step-form">
         <!-- Step 1: Personal Information -->
@@ -154,27 +197,74 @@
         // Access from global namespace
         const { MultiStepForm } = window.StepperJS;
         
+        let stepper;
+        let currentAnimation = 'fade';
+
         // Initialize the multi-step form
-        const stepper = new MultiStepForm({
-            formSelector: '#multi-step-form',
-            steps: [
-                { selector: '#step-1', validate: true },
-                { selector: '#step-2', validate: true },
-                { selector: '#step-3', validate: false } // No validation on last step
-            ],
-            buttonLabels: {
-                next: 'Continue',
-                prev: 'Go Back',
-                submit: 'Submit Form'
-            },
-            onStepChange: (currentStep, previousStep) => {
-                console.log(`Moved from step ${previousStep} to step ${currentStep}`);
-            },
-            onValidationError: (errors) => {
-                console.log('Validation errors:', errors);
+        function initStepper(animationType) {
+            // Destroy existing instance if any
+            if (stepper) {
+                stepper.destroy();
             }
-        });
+
+            stepper = new MultiStepForm({
+                formSelector: '#multi-step-form',
+                steps: [
+                    { selector: '#step-1', validate: true },
+                    { selector: '#step-2', validate: true },
+                    { selector: '#step-3', validate: false } // No validation on last step
+                ],
+                buttonLabels: {
+                    next: 'Continue',
+                    prev: 'Go Back',
+                    submit: 'Submit Form'
+                },
+                animation: {
+                    type: animationType,
+                    duration: 400,
+                    easing: 'ease-in-out'
+                },
+                onStepChange: (currentStep, previousStep) => {
+                    console.log(`Moved from step ${previousStep} to step ${currentStep} (${animationType})`);
+                },
+                onValidationError: (errors) => {
+                    console.log('Validation errors:', errors);
+                }
+            });
+
+            return stepper;
+        }
+
+        // Initialize with default animation
+        initStepper(currentAnimation);
         
+        // Animation control buttons
+        const animButtons = {
+            'anim-fade': 'fade',
+            'anim-slide-h': 'slideHorizontal',
+            'anim-slide-hr': 'slideHorizontalReverse',
+            'anim-slide-v': 'slideVertical',
+            'anim-none': 'none'
+        };
+
+        Object.keys(animButtons).forEach(buttonId => {
+            const button = document.getElementById(buttonId);
+            button.addEventListener('click', () => {
+                const animType = animButtons[buttonId];
+                currentAnimation = animType;
+                
+                // Update active button
+                document.querySelectorAll('.animation-controls button').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                button.classList.add('active');
+                
+                // Reinitialize with new animation
+                initStepper(animType);
+                console.log(`Switched to ${animType} animation`);
+            });
+        });
+
         // Example of programmatic navigation
         window.stepper = stepper; // For debugging in console
         

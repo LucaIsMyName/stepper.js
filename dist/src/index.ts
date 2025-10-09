@@ -17,7 +17,9 @@ export type {
   ValidationError,
   MultiStepFormAPI,
   Step,
-  NavigationButton
+  NavigationButton,
+  AnimationType,
+  AnimationConfig
 } from './types';
 
 // Export validation utilities
@@ -38,6 +40,14 @@ export {
   getFormFields,
   getFormDataAsObject
 } from './utils';
+
+// Export animation utilities
+export {
+  injectAnimationStyles,
+  removeAnimationStyles,
+  animateStepTransition,
+  getDefaultAnimationConfig
+} from './animations';
 
 // Export dynamic loader utilities
 export {

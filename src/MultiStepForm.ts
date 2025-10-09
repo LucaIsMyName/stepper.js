@@ -1,6 +1,7 @@
-import { MultiStepConfig, Step, ValidationError, MultiStepFormAPI, NavigationButton } from "./types";
+import { MultiStepConfig, Step, ValidationError, MultiStepFormAPI, NavigationButton, AnimationConfig } from "./types";
 import { safeQuerySelector, scrollToElement, createElement, getFormFields, getFormDataAsObject } from "./utils";
 import { validateStepHTML5, validateRequiredFields, validateStepCustom, displayServerErrors, clearAllErrors } from "./validation";
+import { injectAnimationStyles, removeAnimationStyles, animateStepTransition, getDefaultAnimationConfig } from "./animations";
 
 /**
  * MultiStepForm - A lightweight, TypeScript-first multi-step form library
@@ -12,6 +13,8 @@ export class MultiStepForm implements MultiStepFormAPI {
   private currentStepIndex: number = 0;
   private navigationElements: Map<HTMLElement, HTMLElement> = new Map();
   private isDestroyed: boolean = false;
+  private animationConfig: AnimationConfig;
+  private isAnimating: boolean = false;
 
   constructor(config: MultiStepConfig) {
     this.config = {
@@ -19,6 +22,13 @@ export class MultiStepForm implements MultiStepFormAPI {
       scrollOffset: 20,
       ...config,
     };
+
+    // Set up animation configuration
+    this.animationConfig = config.animation || getDefaultAnimationConfig();
+    
+    // ALWAYS inject animation styles - even for 'none' type
+    // The CSS classes are needed to hide/show steps properly
+    injectAnimationStyles();
 
     this.init();
   }
@@ -72,9 +82,14 @@ export class MultiStepForm implements MultiStepFormAPI {
       })
       .filter((step): step is Step => step !== null);
 
-    // Hide all steps except the first
+    // Set up animation classes for all steps
     this.steps.forEach((step, index) => {
-      step.element.style.display = index === 0 ? "" : "none";
+      step.element.classList.add('stepper-step-container');
+      if (index === 0) {
+        step.element.classList.add('stepper-step-active');
+      } else {
+        step.element.classList.add('stepper-step-inactive');
+      }
     });
   }
 
@@ -160,11 +175,16 @@ export class MultiStepForm implements MultiStepFormAPI {
    * Show a specific step
    */
   private async showStep(index: number): Promise<boolean> {
-    if (this.isDestroyed || index < 0 || index >= this.steps.length) {
+    if (this.isDestroyed || index < 0 || index >= this.steps.length || this.isAnimating) {
       return false;
     }
 
     const previousStep = this.currentStepIndex;
+
+    // Don't animate if we're already on this step
+    if (previousStep === index) {
+      return true;
+    }
 
     // Call beforeStepChange hook
     if (this.config.beforeStepChange) {
@@ -179,30 +199,45 @@ export class MultiStepForm implements MultiStepFormAPI {
       }
     }
 
-    // Hide current step
-    if (this.steps[this.currentStepIndex]) {
-      this.steps[this.currentStepIndex].element.style.display = "none";
-    }
+    // Determine animation direction
+    const direction: 'forward' | 'backward' = index > previousStep ? 'forward' : 'backward';
 
-    // Show new step
-    this.steps[index].element.style.display = "";
-    this.currentStepIndex = index;
+    // Set animating flag
+    this.isAnimating = true;
 
-    // Auto-scroll if enabled
-    if (this.config.autoScroll) {
-      scrollToElement(this.form, this.config.scrollOffset);
-    }
+    try {
+      // Animate transition between steps
+      const oldStepElement = this.steps[previousStep]?.element || null;
+      const newStepElement = this.steps[index].element;
 
-    // Call onStepChange hook
-    if (this.config.onStepChange) {
-      try {
-        this.config.onStepChange(index, previousStep);
-      } catch (error) {
-        console.error("onStepChange hook error:", error);
+      await animateStepTransition(
+        oldStepElement,
+        newStepElement,
+        this.animationConfig,
+        direction
+      );
+
+      // Update current step index
+      this.currentStepIndex = index;
+
+      // Auto-scroll if enabled
+      if (this.config.autoScroll) {
+        scrollToElement(this.form, this.config.scrollOffset);
       }
-    }
 
-    return true;
+      // Call onStepChange hook
+      if (this.config.onStepChange) {
+        try {
+          this.config.onStepChange(index, previousStep);
+        } catch (error) {
+          console.error("onStepChange hook error:", error);
+        }
+      }
+
+      return true;
+    } finally {
+      this.isAnimating = false;
+    }
   }
 
   /**
@@ -399,9 +434,13 @@ export class MultiStepForm implements MultiStepFormAPI {
       }
     });
 
-    // Show all steps (restore original state)
+    // Remove animation classes and restore original state
     this.steps.forEach((step) => {
-      step.element.style.display = "";
+      step.element.classList.remove('stepper-step-container', 'stepper-step-active', 'stepper-step-inactive', 'stepper-animating');
+      step.element.style.animation = '';
+      step.element.style.position = '';
+      step.element.style.opacity = '';
+      step.element.style.pointerEvents = '';
     });
 
     // Clear errors
@@ -409,6 +448,9 @@ export class MultiStepForm implements MultiStepFormAPI {
 
     // Remove form submit handler
     this.form.removeEventListener("submit", this.handleFormSubmit.bind(this));
+
+    // Always remove animation styles (they're always injected now)
+    removeAnimationStyles();
 
     // Clear references
     this.navigationElements.clear();

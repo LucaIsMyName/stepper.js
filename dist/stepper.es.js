@@ -211,17 +211,289 @@ const validationRules = {
   maxLength: (value, max) => value.length <= max,
   pattern: (value, pattern) => pattern.test(value)
 };
+let stylesInjected = false;
+let instanceCount = 0;
+function injectAnimationStyles() {
+  if (stylesInjected) {
+    instanceCount++;
+    return;
+  }
+  const styleId = "stepper-animation-styles";
+  if (document.getElementById(styleId)) {
+    stylesInjected = true;
+    instanceCount++;
+    return;
+  }
+  const styles = `
+    /* Base step container styles - NO transitions here! */
+    .stepper-step-container {
+      position: relative;
+    }
+
+    /* Active step - visible and interactive */
+    .stepper-step-active {
+      opacity: 1;
+      pointer-events: auto;
+      position: relative !important;
+      z-index: 1;
+      transform: translateX(0) translateY(0);
+    }
+
+    /* Inactive step - hidden and positioned absolutely */
+    .stepper-step-inactive {
+      opacity: 0;
+      pointer-events: none;
+      position: absolute !important;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 0;
+      transform: translateX(0) translateY(0);
+    }
+
+    /* Animation states - only applied during actual animation */
+    .stepper-animating {
+      will-change: transform, opacity;
+    }
+
+    /* Slide Horizontal - Forward */
+    @keyframes stepperSlideOutLeft {
+      from {
+        transform: translateX(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateX(-100%);
+        opacity: 0;
+      }
+    }
+
+    @keyframes stepperSlideInRight {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    /* Slide Horizontal - Reverse */
+    @keyframes stepperSlideOutRight {
+      from {
+        transform: translateX(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+    }
+
+    @keyframes stepperSlideInLeft {
+      from {
+        transform: translateX(-100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    /* Slide Vertical */
+    @keyframes stepperSlideOutUp {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+    }
+
+    @keyframes stepperSlideInDown {
+      from {
+        transform: translateY(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* Fade */
+    @keyframes stepperFadeOut {
+      from {
+        opacity: 1;
+      }
+      to {
+        opacity: 0;
+      }
+    }
+
+    @keyframes stepperFadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+  `;
+  const styleElement = document.createElement("style");
+  styleElement.id = styleId;
+  styleElement.textContent = styles;
+  document.head.appendChild(styleElement);
+  stylesInjected = true;
+  instanceCount++;
+}
+function removeAnimationStyles() {
+  instanceCount--;
+  if (instanceCount <= 0) {
+    const styleElement = document.getElementById("stepper-animation-styles");
+    if (styleElement) {
+      styleElement.remove();
+    }
+    stylesInjected = false;
+    instanceCount = 0;
+  }
+}
+function getAnimationKeyframes(type, isEntering, direction) {
+  if (type === "none") {
+    return "";
+  }
+  if (type === "fade") {
+    return isEntering ? "stepperFadeIn" : "stepperFadeOut";
+  }
+  if (type === "slideHorizontal") {
+    if (direction === "forward") {
+      return isEntering ? "stepperSlideInRight" : "stepperSlideOutLeft";
+    } else {
+      return isEntering ? "stepperSlideInLeft" : "stepperSlideOutRight";
+    }
+  }
+  if (type === "slideHorizontalReverse") {
+    if (direction === "forward") {
+      return isEntering ? "stepperSlideInLeft" : "stepperSlideOutRight";
+    } else {
+      return isEntering ? "stepperSlideInRight" : "stepperSlideOutLeft";
+    }
+  }
+  if (type === "slideVertical") {
+    return isEntering ? "stepperSlideInDown" : "stepperSlideOutUp";
+  }
+  return "";
+}
+async function animateStepTransition(oldStep, newStep, config, direction) {
+  const duration = config.duration || 300;
+  const easing = config.easing || "ease-in-out";
+  const type = config.type || "fade";
+  if (type === "none") {
+    if (oldStep) {
+      oldStep.classList.remove("stepper-step-active");
+      oldStep.classList.add("stepper-step-inactive");
+    }
+    newStep.classList.remove("stepper-step-inactive");
+    newStep.classList.add("stepper-step-active");
+    return Promise.resolve();
+  }
+  const exitAnimation = oldStep ? getAnimationKeyframes(type, false, direction) : "";
+  const enterAnimation = getAnimationKeyframes(type, true, direction);
+  newStep.style.position = "absolute";
+  newStep.style.top = "0";
+  newStep.style.left = "0";
+  newStep.style.right = "0";
+  newStep.style.opacity = "0";
+  newStep.style.pointerEvents = "none";
+  newStep.style.zIndex = "2";
+  newStep.classList.remove("stepper-step-inactive");
+  newStep.classList.add("stepper-animating");
+  if (oldStep) {
+    oldStep.style.position = "relative";
+    oldStep.style.zIndex = "1";
+    oldStep.classList.add("stepper-animating");
+  }
+  void newStep.offsetHeight;
+  const promises = [];
+  if (oldStep && exitAnimation) {
+    const promise = new Promise((resolve) => {
+      oldStep.style.animation = `${exitAnimation} ${duration}ms ${easing}`;
+      const handleAnimationEnd = () => {
+        oldStep.removeEventListener("animationend", handleAnimationEnd);
+        oldStep.style.animation = "";
+        oldStep.style.position = "";
+        oldStep.style.zIndex = "";
+        oldStep.classList.remove("stepper-step-active", "stepper-animating");
+        oldStep.classList.add("stepper-step-inactive");
+        resolve();
+      };
+      oldStep.addEventListener("animationend", handleAnimationEnd);
+    });
+    promises.push(promise);
+  }
+  if (enterAnimation) {
+    const promise = new Promise((resolve) => {
+      newStep.style.animation = `${enterAnimation} ${duration}ms ${easing}`;
+      const handleAnimationEnd = () => {
+        newStep.removeEventListener("animationend", handleAnimationEnd);
+        newStep.style.animation = "";
+        newStep.style.position = "";
+        newStep.style.top = "";
+        newStep.style.left = "";
+        newStep.style.right = "";
+        newStep.style.opacity = "";
+        newStep.style.pointerEvents = "";
+        newStep.style.zIndex = "";
+        newStep.classList.remove("stepper-animating");
+        newStep.classList.add("stepper-step-active");
+        resolve();
+      };
+      newStep.addEventListener("animationend", handleAnimationEnd);
+    });
+    promises.push(promise);
+  }
+  await Promise.all(promises);
+  if (oldStep) {
+    oldStep.classList.remove("stepper-step-active");
+    oldStep.classList.add("stepper-step-inactive");
+    oldStep.style.position = "";
+    oldStep.style.zIndex = "";
+  }
+  newStep.classList.remove("stepper-step-inactive");
+  newStep.classList.add("stepper-step-active");
+  newStep.style.position = "";
+  newStep.style.top = "";
+  newStep.style.left = "";
+  newStep.style.right = "";
+  newStep.style.opacity = "";
+  newStep.style.pointerEvents = "";
+  newStep.style.zIndex = "";
+}
+function getDefaultAnimationConfig() {
+  return {
+    type: "fade",
+    duration: 300,
+    easing: "ease-in-out"
+  };
+}
 class MultiStepForm {
   constructor(config) {
     this.steps = [];
     this.currentStepIndex = 0;
     this.navigationElements = /* @__PURE__ */ new Map();
     this.isDestroyed = false;
+    this.isAnimating = false;
     this.config = {
       autoScroll: true,
       scrollOffset: 20,
       ...config
     };
+    this.animationConfig = config.animation || getDefaultAnimationConfig();
+    injectAnimationStyles();
     this.init();
   }
   /**
@@ -260,7 +532,12 @@ class MultiStepForm {
       };
     }).filter((step) => step !== null);
     this.steps.forEach((step, index) => {
-      step.element.style.display = index === 0 ? "" : "none";
+      step.element.classList.add("stepper-step-container");
+      if (index === 0) {
+        step.element.classList.add("stepper-step-active");
+      } else {
+        step.element.classList.add("stepper-step-inactive");
+      }
     });
   }
   /**
@@ -335,10 +612,14 @@ class MultiStepForm {
    * Show a specific step
    */
   async showStep(index) {
-    if (this.isDestroyed || index < 0 || index >= this.steps.length) {
+    var _a;
+    if (this.isDestroyed || index < 0 || index >= this.steps.length || this.isAnimating) {
       return false;
     }
     const previousStep = this.currentStepIndex;
+    if (previousStep === index) {
+      return true;
+    }
     if (this.config.beforeStepChange) {
       try {
         const canChange = await this.config.beforeStepChange(previousStep, index);
@@ -350,22 +631,32 @@ class MultiStepForm {
         return false;
       }
     }
-    if (this.steps[this.currentStepIndex]) {
-      this.steps[this.currentStepIndex].element.style.display = "none";
-    }
-    this.steps[index].element.style.display = "";
-    this.currentStepIndex = index;
-    if (this.config.autoScroll) {
-      scrollToElement(this.form, this.config.scrollOffset);
-    }
-    if (this.config.onStepChange) {
-      try {
-        this.config.onStepChange(index, previousStep);
-      } catch (error) {
-        console.error("onStepChange hook error:", error);
+    const direction = index > previousStep ? "forward" : "backward";
+    this.isAnimating = true;
+    try {
+      const oldStepElement = ((_a = this.steps[previousStep]) == null ? void 0 : _a.element) || null;
+      const newStepElement = this.steps[index].element;
+      await animateStepTransition(
+        oldStepElement,
+        newStepElement,
+        this.animationConfig,
+        direction
+      );
+      this.currentStepIndex = index;
+      if (this.config.autoScroll) {
+        scrollToElement(this.form, this.config.scrollOffset);
       }
+      if (this.config.onStepChange) {
+        try {
+          this.config.onStepChange(index, previousStep);
+        } catch (error) {
+          console.error("onStepChange hook error:", error);
+        }
+      }
+      return true;
+    } finally {
+      this.isAnimating = false;
     }
-    return true;
   }
   /**
    * Validate current step
@@ -521,10 +812,15 @@ class MultiStepForm {
       }
     });
     this.steps.forEach((step) => {
-      step.element.style.display = "";
+      step.element.classList.remove("stepper-step-container", "stepper-step-active", "stepper-step-inactive", "stepper-animating");
+      step.element.style.animation = "";
+      step.element.style.position = "";
+      step.element.style.opacity = "";
+      step.element.style.pointerEvents = "";
     });
     this.clearErrors();
     this.form.removeEventListener("submit", this.handleFormSubmit.bind(this));
+    removeAnimationStyles();
     this.navigationElements.clear();
     this.steps = [];
     this.isDestroyed = true;
@@ -690,15 +986,19 @@ function initializeWithObserver(config, options = {}) {
 export {
   DynamicFormLoader,
   MultiStepForm,
+  animateStepTransition,
   clearAllErrors,
   createElement,
   MultiStepForm as default,
   displayServerErrors,
+  getDefaultAnimationConfig,
   getFormDataAsObject,
   getFormFields,
   initializeOnDOMReady,
   initializeWhenReady,
   initializeWithObserver,
+  injectAnimationStyles,
+  removeAnimationStyles,
   safeQuerySelector,
   safeQuerySelectorAll,
   scrollToElement,

@@ -1,4 +1,21 @@
 /**
+ * Animation types for step transitions
+ */
+export type AnimationType = 'none' | 'fade' | 'slideHorizontal' | 'slideHorizontalReverse' | 'slideVertical';
+
+/**
+ * Animation configuration
+ */
+export interface AnimationConfig {
+  /** Type of animation to use */
+  type: AnimationType;
+  /** Animation duration in milliseconds (default: 300) */
+  duration?: number;
+  /** CSS easing function (default: 'ease-in-out') */
+  easing?: string;
+}
+
+/**
  * Configuration for individual step
  */
 export interface StepConfig {
@@ -67,6 +84,8 @@ export interface MultiStepConfig {
     submit?: string;
     container?: string;
   };
+  /** Animation configuration for step transitions */
+  animation?: AnimationConfig;
 }
 
 /**

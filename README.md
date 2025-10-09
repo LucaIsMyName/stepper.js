@@ -11,8 +11,9 @@ A TypeScript multi-step form library that works with any existing form. Zero dep
 - **🎯 Drop-in compatibility** - Works with any existing form without modifications
 - **📱 Framework agnostic** - Vanilla JS/TS, works with React, Vue, Angular, etc.
 - **🔧 TypeScript-first** - Full type safety and IntelliSense support
-- **🪶 Lightweight** - <5KB gzipped, zero dependencies
+- **🪶 Lightweight** - <7KB gzipped, zero dependencies
 - **🎨 Unstyled** - Bring your own CSS, works with any design system
+- **✨ Smooth animations** - Built-in step transitions (fade, slide horizontal/vertical)
 - **✅ Validation ready** - HTML5 validation + custom validation functions + server-side error handling
 - **🔄 Server-side errors** - Handle and display backend validation errors
 - **♿ Accessible** - ARIA attributes and keyboard navigation
@@ -42,6 +43,11 @@ const stepper = new MultiStepForm({
     next: 'Continue',
     prev: 'Go Back',
     submit: 'Complete'
+  },
+  animation: {
+    type: 'slideHorizontal', // 'fade', 'slideHorizontal', 'slideHorizontalReverse', 'slideVertical', 'none'
+    duration: 300,
+    easing: 'ease-in-out'
   }
 });
 ```
@@ -154,7 +160,16 @@ interface MultiStepConfig {
   autoScroll?: boolean;              // Auto-scroll on step change (default: true)
   scrollOffset?: number;             // Scroll offset in pixels (default: 20)
   buttonClasses?: ButtonClasses;     // Custom CSS classes for buttons
+  animation?: AnimationConfig;       // Animation configuration for step transitions
 }
+
+interface AnimationConfig {
+  type: AnimationType;               // Animation type
+  duration?: number;                 // Duration in milliseconds (default: 300)
+  easing?: string;                   // CSS easing function (default: 'ease-in-out')
+}
+
+type AnimationType = 'none' | 'fade' | 'slideHorizontal' | 'slideHorizontalReverse' | 'slideVertical';
 
 interface StepConfig {
   selector: string;                  // CSS selector for step container
@@ -229,15 +244,110 @@ stepper.destroy();                      // Clean up and destroy instance
 StepperJS is completely unstyled by default. It adds these CSS classes that you can style:
 
 ```css
+/* Navigation */
 .stepper-nav          /* Navigation container */
 .stepper-prev         /* Previous button */
 .stepper-next         /* Next button */
 .stepper-submit       /* Submit button */
+
+/* Validation */
 .stepper-error-message /* Field error message */
 .stepper-step-error   /* Step-level error message */
+
+/* Animation (automatically added) */
+.stepper-step-container /* Step container with animation support */
+.stepper-step-active    /* Currently visible step */
+.stepper-step-inactive  /* Hidden step */
+.stepper-animating      /* Step during animation */
 ```
 
 ## 🔧 Advanced Usage
+
+### Step Animations
+
+StepperJS includes a powerful animation system that uses **opacity and pointer-events** instead of `display: none`, enabling smooth GPU-accelerated transitions.
+
+#### Animation Types
+
+```typescript
+// Fade (default) - Simple opacity transition
+animation: {
+  type: 'fade',
+  duration: 300,
+  easing: 'ease-in-out'
+}
+
+// Slide Horizontal - Slides left-to-right when moving forward
+animation: {
+  type: 'slideHorizontal',
+  duration: 400,
+  easing: 'ease-in-out'
+}
+
+// Slide Horizontal Reverse - Slides right-to-left when moving forward
+animation: {
+  type: 'slideHorizontalReverse',
+  duration: 400,
+  easing: 'ease-in-out'
+}
+
+// Slide Vertical - Slides top-to-bottom
+animation: {
+  type: 'slideVertical',
+  duration: 400,
+  easing: 'ease-in-out'
+}
+
+// No Animation - Instant step changes
+animation: {
+  type: 'none'
+}
+```
+
+#### How It Works
+
+- **Active steps**: `opacity: 1`, `pointer-events: auto`, `position: relative`
+- **Inactive steps**: `opacity: 0`, `pointer-events: none`, `position: absolute`
+- **Direction-aware**: Animations automatically reverse when going backward
+- **Performance**: Uses GPU-accelerated `transform` and `opacity` properties
+- **Accessibility**: Steps remain in DOM for screen readers
+
+#### Dynamic Animation Changes
+
+```typescript
+// Initialize with one animation
+let stepper = new MultiStepForm({
+  formSelector: '#form',
+  steps: [/* ... */],
+  animation: { type: 'fade' }
+});
+
+// Switch to different animation
+stepper.destroy();
+stepper = new MultiStepForm({
+  formSelector: '#form',
+  steps: [/* ... */],
+  animation: { type: 'slideHorizontal', duration: 500 }
+});
+```
+
+#### Custom Easing Functions
+
+```typescript
+animation: {
+  type: 'slideHorizontal',
+  duration: 600,
+  easing: 'cubic-bezier(0.68, -0.55, 0.265, 1.55)' // Bounce effect
+}
+
+// Other examples:
+// 'linear'
+// 'ease'
+// 'ease-in'
+// 'ease-out'
+// 'ease-in-out'
+// 'cubic-bezier(0.4, 0, 0.2, 1)'
+```
 
 ### Validation System
 
